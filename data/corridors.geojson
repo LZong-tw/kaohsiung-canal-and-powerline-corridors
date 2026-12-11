@@ -12,7 +12,11 @@
     "evidence": "圖面直接判讀",
     "source_map": "1989 經建版 1:25000",
     "accuracy_m": 30,
-    "note": "1960–62 年截彎取直後的運河線；民族路以東今為加蓋暗渠與綠帶（河南路、河北路之間）"
+    "note": "1960–62 年截彎取直後的運河線；民族路以東今為加蓋暗渠與綠帶（河南路、河北路之間）",
+    "name_en": "Canal No. 2 (Xingfu River), open channel from Minzu Rd to Sanduo Rd",
+    "evidence_en": "Read directly from the map",
+    "source_map_en": "1989 Economic Construction topographic map, 1:25,000",
+    "note_en": "Canal alignment after the 1960–62 straightening; east of Minzu Rd it is now a covered culvert under the green belt between Henan Rd and Hebei Rd"
    },
    "geometry": {
     "type": "LineString",
@@ -118,7 +122,11 @@
     "evidence": "圖面直接判讀",
     "source_map": "1989 經建版 1:25000",
     "accuracy_m": 30,
-    "note": "1989 年圖上藍色明渠在此止住，與市府工程簡介「自三多路……全長 5.3 公里」一致；再往上游是雨水下水道，集水區延伸到鳳山區局部"
+    "note": "1989 年圖上藍色明渠在此止住，與市府工程簡介「自三多路……全長 5.3 公里」一致；再往上游是雨水下水道，集水區延伸到鳳山區局部",
+    "name_en": "Upstream end of the open channel in 1989 (north side of Sanduo Rd)",
+    "evidence_en": "Read directly from the map",
+    "source_map_en": "1989 Economic Construction topographic map, 1:25,000",
+    "note_en": "The blue open channel stops here on the 1989 map, matching the city's project brief ('from Sanduo Rd ... 5.3 km in total'); further upstream is storm sewer, with a catchment reaching part of Fengshan District"
    },
    "geometry": {
     "type": "Point",
@@ -138,7 +146,11 @@
     "evidence": "圖面直接判讀，已校正位移",
     "source_map": "1945 美軍 AMS L991 市街圖",
     "accuracy_m": 50,
-    "note": "截彎取直前的曲流河道"
+    "note": "截彎取直前的曲流河道",
+    "name_en": "Sankuaicuo Creek (natural channel), main reach",
+    "evidence_en": "Read directly from the map, offset corrected",
+    "source_map_en": "1945 US Army AMS L991 city plan",
+    "note_en": "Meandering channel before straightening"
    },
    "geometry": {
     "type": "LineString",
@@ -208,7 +220,11 @@
     "evidence": "圖面直接判讀，已校正位移；120.3235°E 以東圖幅拼接誤差未校正",
     "source_map": "1945 美軍 AMS L991 市街圖",
     "accuracy_m": 80,
-    "note": "往東接鳳山方向的灌溉溝，沒有單一源頭；溝渠屬於哪一條圳系未查證"
+    "note": "往東接鳳山方向的灌溉溝，沒有單一源頭；溝渠屬於哪一條圳系未查證",
+    "name_en": "Sankuaicuo Creek, east branch toward Wukuaicuo and Fengshan (irrigation ditch)",
+    "evidence_en": "Read directly from the map, offset corrected; sheet-join error east of 120.3235°E not corrected",
+    "source_map_en": "1945 US Army AMS L991 city plan",
+    "note_en": "Continues east into irrigation ditches toward Fengshan, with no single source; which irrigation system the ditches belong to is not verified"
    },
    "geometry": {
     "type": "LineString",
@@ -306,7 +322,11 @@
     "evidence": "圖面直接判讀，已校正位移；120.3235°E 以東圖幅拼接誤差未校正",
     "source_map": "1945 美軍 AMS L991 市街圖",
     "accuracy_m": 80,
-    "note": "越過今三多路位置繼續往東南，同樣散入灌溉溝網"
+    "note": "越過今三多路位置繼續往東南，同樣散入灌溉溝網",
+    "name_en": "Sankuaicuo Creek, south branch, roughly the later canal route",
+    "evidence_en": "Read directly from the map, offset corrected; sheet-join error east of 120.3235°E not corrected",
+    "source_map_en": "1945 US Army AMS L991 city plan",
+    "note_en": "Crosses the later Sanduo Rd position and continues southeast, likewise dissolving into the ditch network"
    },
    "geometry": {
     "type": "LineString",
@@ -420,7 +440,11 @@
     "evidence": "各版地圖皆以送電線符號繪出；用途屬地圖符號判讀，地權與撤線年代未查證",
     "source_map": "1989 經建版 1:25000；1942、1945、1955、1966 各版對照",
     "accuracy_m": 30,
-    "note": "1942 年圖上屬匯向高雄變電所的送電線網；線下土地不能建築，推定因此在都市計畫劃為綠地"
+    "note": "1942 年圖上屬匯向高雄變電所的送電線網；線下土地不能建築，推定因此在都市計畫劃為綠地",
+    "name_en": "High-voltage transmission line corridor (today's straight green belt)",
+    "evidence_en": "Drawn with the transmission-line symbol on every edition; land ownership and removal date not verified",
+    "source_map_en": "1989 Economic Construction map; compared with 1942, 1945, 1955, 1966 editions",
+    "note_en": "On the 1942 map it belongs to a network of lines converging on the Kaohsiung substation; land under the line could not be built on, which is inferred to be why it was zoned as green space"
    },
    "geometry": {
     "type": "LineString",
@@ -494,7 +518,11 @@
     "evidence": "圖面直接判讀；與北段是否相連未確認",
     "source_map": "1989 經建版 1:25000",
     "accuracy_m": 40,
-    "note": ""
+    "note": "",
+    "name_en": "Transmission line south of Sanduo Rd (toward the TRA Kaohsiung locomotive works)",
+    "evidence_en": "Read directly from the map; whether it connects to the northern segment is not confirmed",
+    "source_map_en": "1989 Economic Construction topographic map, 1:25,000",
+    "note_en": ""
    },
    "geometry": {
     "type": "LineString",
@@ -524,7 +552,11 @@
     "evidence": "引用自臨港線專案",
     "source_map": "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson 的 e1",
     "accuracy_m": 20,
-    "note": "作為對位參考"
+    "note": "作為對位參考",
+    "name_en": "Harbour line along Kaixuan Rd (now light rail)",
+    "evidence_en": "Taken from the harbour railway project",
+    "source_map_en": "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson, line e1",
+    "note_en": "Used as an alignment reference"
    },
    "geometry": {
     "type": "LineString",
@@ -562,7 +594,11 @@
     "evidence": "引用自臨港線專案",
     "source_map": "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson 的 pt",
     "accuracy_m": 20,
-    "note": "作為對位參考"
+    "note": "作為對位參考",
+    "name_en": "Pingtung Line (before undergrounding)",
+    "evidence_en": "Taken from the harbour railway project",
+    "source_map_en": "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson, line pt",
+    "note_en": "Used as an alignment reference"
    },
    "geometry": {
     "type": "LineString",
@@ -592,7 +628,11 @@
     "evidence": "由 1989 年運河線推得",
     "source_map": "1989 經建版",
     "accuracy_m": 40,
-    "note": "民族路以東轉入暗渠"
+    "note": "民族路以東轉入暗渠",
+    "name_en": "Canal No. 2 at Minzu Rd",
+    "evidence_en": "Derived from the 1989 canal line",
+    "source_map_en": "1989 Economic Construction map",
+    "note_en": "The canal becomes a covered culvert east of here"
    },
    "geometry": {
     "type": "Point",
@@ -612,7 +652,11 @@
     "evidence": "目測估計",
     "source_map": "現代地圖目測",
     "accuracy_m": 100,
-    "note": "未經量測，只供方位參考"
+    "note": "未經量測，只供方位參考",
+    "name_en": "Kaohsiung Cultural Center (approximate)",
+    "evidence_en": "Estimated by eye",
+    "source_map_en": "Estimated from a modern map",
+    "note_en": "Not surveyed; orientation only"
    },
    "geometry": {
     "type": "Point",
@@ -632,7 +676,11 @@
     "evidence": "目測估計",
     "source_map": "現代地圖目測",
     "accuracy_m": 100,
-    "note": "未經量測，只供方位參考"
+    "note": "未經量測，只供方位參考",
+    "name_en": "San-Shin Commercial & Home Economics Vocational School (approximate; former Lindeguan area)",
+    "evidence_en": "Estimated by eye",
+    "source_map_en": "Estimated from a modern map",
+    "note_en": "Not surveyed; orientation only"
    },
    "geometry": {
     "type": "Point",

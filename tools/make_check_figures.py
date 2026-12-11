@@ -1,4 +1,4 @@
-"""把 data/corridors.geojson 疊回 1989、1945 舊圖，輸出 figures/ 的套疊檢查圖。"""
+"""把 data/corridors.geojson 疊回 1989、1945 舊圖，輸出 figures/ 的套疊檢查圖。Overlay the traced GeoJSON on the 1989 and 1945 maps as a check."""
 import json, math, pathlib
 from PIL import Image, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -37,6 +37,31 @@ F = [
  point("lm_wenhua","高雄文化中心（約略位置）","landmark","現況","目測估計","現代地圖目測",100,"未經量測，只供方位參考",(120.3172,22.6268)),
  point("lm_sanxin","三信家商（約略位置，舊稱林德官一帶）","landmark","現況","目測估計","現代地圖目測",100,"未經量測，只供方位參考",(120.3297,22.6220)),
 ]
+
+# 英文欄位（中英並列）。key 為 id，值為 (name_en, evidence_en, source_map_en, note_en)
+EN = {
+ "canal_1989": ("Canal No. 2 (Xingfu River), open channel from Minzu Rd to Sanduo Rd", "Read directly from the map", "1989 Economic Construction topographic map, 1:25,000",
+   "Canal alignment after the 1960–62 straightening; east of Minzu Rd it is now a covered culvert under the green belt between Henan Rd and Hebei Rd"),
+ "canal_end_1989": ("Upstream end of the open channel in 1989 (north side of Sanduo Rd)", "Read directly from the map", "1989 Economic Construction topographic map, 1:25,000",
+   "The blue open channel stops here on the 1989 map, matching the city's project brief ('from Sanduo Rd ... 5.3 km in total'); further upstream is storm sewer, with a catchment reaching part of Fengshan District"),
+ "stream_1945_main": ("Sankuaicuo Creek (natural channel), main reach", "Read directly from the map, offset corrected", "1945 US Army AMS L991 city plan",
+   "Meandering channel before straightening"),
+ "stream_1945_east": ("Sankuaicuo Creek, east branch toward Wukuaicuo and Fengshan (irrigation ditch)", "Read directly from the map, offset corrected; sheet-join error east of 120.3235°E not corrected", "1945 US Army AMS L991 city plan",
+   "Continues east into irrigation ditches toward Fengshan, with no single source; which irrigation system the ditches belong to is not verified"),
+ "stream_1945_south": ("Sankuaicuo Creek, south branch, roughly the later canal route", "Read directly from the map, offset corrected; sheet-join error east of 120.3235°E not corrected", "1945 US Army AMS L991 city plan",
+   "Crosses the later Sanduo Rd position and continues southeast, likewise dissolving into the ditch network"),
+ "powerline_1989": ("High-voltage transmission line corridor (today's straight green belt)", "Drawn with the transmission-line symbol on every edition; land ownership and removal date not verified", "1989 Economic Construction map; compared with 1942, 1945, 1955, 1966 editions",
+   "On the 1942 map it belongs to a network of lines converging on the Kaohsiung substation; land under the line could not be built on, which is inferred to be why it was zoned as green space"),
+ "powerline_1989_south": ("Transmission line south of Sanduo Rd (toward the TRA Kaohsiung locomotive works)", "Read directly from the map; whether it connects to the northern segment is not confirmed", "1989 Economic Construction topographic map, 1:25,000", ""),
+ "context_rail_e1": ("Harbour line along Kaixuan Rd (now light rail)", "Taken from the harbour railway project", "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson, line e1", "Used as an alignment reference"),
+ "context_rail_pt": ("Pingtung Line (before undergrounding)", "Taken from the harbour railway project", "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson, line pt", "Used as an alignment reference"),
+ "lm_canal_minzu": ("Canal No. 2 at Minzu Rd", "Derived from the 1989 canal line", "1989 Economic Construction map", "The canal becomes a covered culvert east of here"),
+ "lm_wenhua": ("Kaohsiung Cultural Center (approximate)", "Estimated by eye", "Estimated from a modern map", "Not surveyed; orientation only"),
+ "lm_sanxin": ("San-Shin Commercial & Home Economics Vocational School (approximate; former Lindeguan area)", "Estimated by eye", "Estimated from a modern map", "Not surveyed; orientation only"),
+}
+for f in F:
+    n, e, sm, nt = EN[f["properties"]["id"]]
+    f["properties"].update({"name_en": n, "evidence_en": e, "source_map_en": sm, "note_en": nt})
 fc = {"type":"FeatureCollection","name":"kaohsiung-canal-and-powerline-corridors","features":F}
 out = ROOT/"data/corridors.geojson"
 out.write_text(json.dumps(fc, ensure_ascii=False, indent=1))

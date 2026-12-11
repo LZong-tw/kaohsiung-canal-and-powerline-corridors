@@ -23,6 +23,18 @@ LAYERS = [
      "以凱旋路鐵道對量偏東約 12 m，未校正"),
 ]
 
+# 英文標題與校正說明（中英並列）
+EN = {
+    1942: ("1942 Japanese-era 1:25,000 topographic map (Showa revision)",
+           "Aligned on the Kaixuan Rd military depot railway (now light rail) and the Pingtung Line: about 33 m east and 33 m south; corrected"),
+    1945: ("1945 US Army AMS L991 Kaohsiung city plan",
+           "Aligned on the same railways: left sheet about 58 m west and 41 m north, corrected; the right sheet (east of about 120.3235°E) has an extra sheet-join error, not corrected"),
+    1955: ("1955 US Army AMS 1:25,000 topographic map", "Not corrected; error about 20–30 m"),
+    1966: ("1966 US Army AMS 1:25,000 topographic map", "Not corrected; error about 20–30 m"),
+    1989: ("1989 Economic Construction 1:25,000 topographic map (1st edition)",
+           "About 12 m east against the Kaixuan Rd railway; not corrected"),
+}
+
 def txy(lon, lat, z):
     n = 2 ** z
     return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
@@ -48,6 +60,7 @@ for year, layer, ext, z, title, dx, dy, basis in LAYERS:
                  "bounds_raw": [[S, W], [N, E]],
                  "shift_deg": {"lon": dx, "lat": dy},
                  "bounds": [[S + dy, W + dx], [N + dy, E + dx]],
-                 "correction_basis": basis, "missing_tiles": missing})
+                 "correction_basis": basis,
+                 "title_en": EN[year][0], "correction_basis_en": EN[year][1], "missing_tiles": missing})
     print(name, img.size, "missing", missing)
 json.dump(meta, open("maps/overlays.json", "w"), ensure_ascii=False, indent=1)
