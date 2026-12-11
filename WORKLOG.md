@@ -29,3 +29,14 @@
   New: in 1966 the reach east of Minzu Rd was still natural; it was straightened in 1966–1989.
 - 中間檔放 `data/intermediate/`、未校正原圖放 `maps/raw/`、檢查圖依用途分資料夾放 `figures/`。
   Intermediate files in `data/intermediate/`, raw maps in `maps/raw/`, check figures by purpose under `figures/`.
+
+## 第三輪 Round 3（2026-12-11）
+
+- 舊河線一路描到愛河：`tools/make_overlays.py` 西界從 120.286 延到 120.278，重跑校正與所有描線腳本；新增 `tools/tracing/trace_stream_lower_reach_to_love_river.py`，分四段（1945 藍線、1945 寬河道、1945 缺圖磚處改用 1955、1945 河口段），1942 年圖互證。舊河口約在 120.2870、22.6315 匯入愛河，與 1989 年運河入愛河處相距約 100 m。
+  Traced the old channel all the way to the Love River: moved the west edge to 120.278, re-registered and retraced; new four-section lower-reach trace checked against 1942. The old mouth is about 100 m from the 1989 canal mouth.
+- 重新校正後 1945 年整體偏移從 105 m 變成 109 m（深色門檻隨範圍改變，樣點從 240 降到 174）；圖面實際只動 2–4 m，但東支、南支描線跳 23–48 m，記為 #7。
+  After re-registration the 1945 global offset became 109 m; the map moved only 2–4 m but the east and south branch traces moved 23–48 m (issue #7).
+- 逐條調查原 ISSUES.md 十項（另一個代理，Fable），新證據與仍缺的資料寫進 GitHub issues #1–#10；新發現開 #11。送電線直線擬合（`trace_powerline_straight_fit.py`）收進 repo，尚未接進 GeoJSON。
+  Investigated the ten open questions; findings and gaps are in issues #1–#10, new ones in #11. The power-line straight fit is in the repo but not yet in the GeoJSON.
+- 修正 METHODS.md 的範圍、校正數值、快取與正射說明；移除一張沒有腳本的正射套疊圖。
+  Fixed extent, registration figures and cache/orthophoto notes in METHODS.md; removed an orthophoto figure that had no script.

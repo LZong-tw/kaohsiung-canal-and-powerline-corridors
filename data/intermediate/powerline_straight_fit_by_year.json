@@ -1,0 +1,355 @@
+{
+ "reference_axis": [
+  [
+   120.3156,
+   22.6415
+  ],
+  [
+   120.3268,
+   22.613
+  ]
+ ],
+ "note": "t 為距參考軸的橫向距離（公尺，向東為正）；score 為沿線平均暗線程度，coverage 為沿線有暗線的比例，contrast 為最佳與次佳（相距 12 m 以上）之比。 / t = offset from the axis in metres (east positive); score = mean dark-line strength along the line; coverage = share of the line with dark symbol; contrast = best / second best (12 m or more apart).",
+ "years": {
+  "1942": {
+   "north_of_grid": {
+    "lat_range": [
+     22.6382,
+     22.6308
+    ],
+    "t_start_m": -25.0,
+    "t_end_m": -39.0,
+    "score": 85.74,
+    "coverage": 0.89,
+    "contrast": 2.6,
+    "second_best_t_mid_m": -14.9,
+    "coordinates": [
+     [
+      120.316668,
+      22.638123
+     ],
+     [
+      120.319448,
+      22.63068
+     ]
+    ]
+   },
+   "grid_district": {
+    "lat_range": [
+     22.6295,
+     22.6212
+    ],
+    "t_start_m": -70.0,
+    "t_end_m": -72.0,
+    "score": 45.08,
+    "coverage": 0.71,
+    "contrast": 1.23,
+    "second_best_t_mid_m": -23.8,
+    "coordinates": [
+     [
+      120.319675,
+      22.629284
+     ],
+     [
+      120.322919,
+      22.620978
+     ]
+    ]
+   },
+   "south_of_sanduo": {
+    "lat_range": [
+     22.6198,
+     22.6145
+    ],
+    "t_start_m": -31.0,
+    "t_end_m": -12.3,
+    "score": 42.51,
+    "coverage": 0.56,
+    "contrast": 1.42,
+    "second_best_t_mid_m": -9.3,
+    "coordinates": [
+     [
+      120.323844,
+      22.619704
+     ],
+     [
+      120.326098,
+      22.614462
+     ]
+    ]
+   }
+  },
+  "1945": {
+   "north_of_grid": {
+    "lat_range": [
+     22.6382,
+     22.6308
+    ],
+    "t_start_m": 0.0,
+    "t_end_m": -22.7,
+    "score": 72.55,
+    "coverage": 1.0,
+    "contrast": 3.46,
+    "second_best_t_mid_m": 1.5,
+    "coordinates": [
+     [
+      120.316897,
+      22.6382
+     ],
+     [
+      120.319597,
+      22.63073
+     ]
+    ]
+   },
+   "grid_district": {
+    "lat_range": [
+     22.6295,
+     22.6212
+    ],
+    "t_start_m": -25.0,
+    "t_end_m": -40.7,
+    "score": 58.93,
+    "coverage": 1.0,
+    "contrast": 1.19,
+    "second_best_t_mid_m": -16.9,
+    "coordinates": [
+     [
+      120.320087,
+      22.629423
+     ],
+     [
+      120.323206,
+      22.621074
+     ]
+    ]
+   },
+   "south_of_sanduo": {
+    "lat_range": [
+     22.6198,
+     22.6145
+    ],
+    "t_start_m": -54.0,
+    "t_end_m": -70.2,
+    "score": 26.71,
+    "coverage": 0.44,
+    "contrast": 1.04,
+    "second_best_t_mid_m": -28.5,
+    "coordinates": [
+     [
+      120.323634,
+      22.619633
+     ],
+     [
+      120.325568,
+      22.614283
+     ]
+    ]
+   }
+  },
+  "1955": {
+   "north_of_grid": {
+    "lat_range": [
+     22.6382,
+     22.6308
+    ],
+    "t_start_m": 7.0,
+    "t_end_m": -19.2,
+    "score": 59.34,
+    "coverage": 0.78,
+    "contrast": 2.23,
+    "second_best_t_mid_m": -24.4,
+    "coordinates": [
+     [
+      120.316961,
+      22.638222
+     ],
+     [
+      120.319629,
+      22.630741
+     ]
+    ]
+   },
+   "grid_district": {
+    "lat_range": [
+     22.6295,
+     22.6212
+    ],
+    "t_start_m": -45.0,
+    "t_end_m": -56.7,
+    "score": 43.8,
+    "coverage": 0.78,
+    "contrast": 1.05,
+    "second_best_t_mid_m": -7.9,
+    "coordinates": [
+     [
+      120.319904,
+      22.629361
+     ],
+     [
+      120.323058,
+      22.621025
+     ]
+    ]
+   },
+   "south_of_sanduo": {
+    "lat_range": [
+     22.6198,
+     22.6145
+    ],
+    "t_start_m": -8.0,
+    "t_end_m": 10.7,
+    "score": 30.53,
+    "coverage": 0.44,
+    "contrast": 1.57,
+    "second_best_t_mid_m": 13.4,
+    "coordinates": [
+     [
+      120.324055,
+      22.619775
+     ],
+     [
+      120.326309,
+      22.614533
+     ]
+    ]
+   }
+  },
+  "1966": {
+   "north_of_grid": {
+    "lat_range": [
+     22.6382,
+     22.6308
+    ],
+    "t_start_m": 30.0,
+    "t_end_m": 31.7,
+    "score": 20.06,
+    "coverage": 0.45,
+    "contrast": 1.14,
+    "second_best_t_mid_m": 42.9,
+    "coordinates": [
+     [
+      120.317171,
+      22.638293
+     ],
+     [
+      120.320095,
+      22.630898
+     ]
+    ]
+   },
+   "grid_district": {
+    "lat_range": [
+     22.6295,
+     22.6212
+    ],
+    "t_start_m": -41.0,
+    "t_end_m": -48.8,
+    "score": 65.99,
+    "coverage": 0.84,
+    "contrast": 3.15,
+    "second_best_t_mid_m": -74.0,
+    "coordinates": [
+     [
+      120.319941,
+      22.629373
+     ],
+     [
+      120.323131,
+      22.621049
+     ]
+    ]
+   },
+   "south_of_sanduo": {
+    "lat_range": [
+     22.6198,
+     22.6145
+    ],
+    "t_start_m": -13.0,
+    "t_end_m": -21.7,
+    "score": 10.96,
+    "coverage": 0.27,
+    "contrast": 1.0,
+    "second_best_t_mid_m": -4.6,
+    "coordinates": [
+     [
+      120.324009,
+      22.61976
+     ],
+     [
+      120.326012,
+      22.614433
+     ]
+    ]
+   }
+  },
+  "1989": {
+   "north_of_grid": {
+    "lat_range": [
+     22.6382,
+     22.6308
+    ],
+    "t_start_m": -18.0,
+    "t_end_m": -25.0,
+    "score": 21.33,
+    "coverage": 0.56,
+    "contrast": 2.44,
+    "second_best_t_mid_m": -33.5,
+    "coordinates": [
+     [
+      120.316732,
+      22.638144
+     ],
+     [
+      120.319576,
+      22.630723
+     ]
+    ]
+   },
+   "grid_district": {
+    "lat_range": [
+     22.6295,
+     22.6212
+    ],
+    "t_start_m": -30.0,
+    "t_end_m": -49.6,
+    "score": 24.91,
+    "coverage": 0.58,
+    "contrast": 1.68,
+    "second_best_t_mid_m": 42.7,
+    "coordinates": [
+     [
+      120.320041,
+      22.629407
+     ],
+     [
+      120.323124,
+      22.621047
+     ]
+    ]
+   },
+   "south_of_sanduo": {
+    "lat_range": [
+     22.6198,
+     22.6145
+    ],
+    "t_start_m": 35.0,
+    "t_end_m": 48.7,
+    "score": 12.58,
+    "coverage": 0.28,
+    "contrast": 1.1,
+    "second_best_t_mid_m": -39.6,
+    "coordinates": [
+     [
+      120.324448,
+      22.619908
+     ],
+     [
+      120.326657,
+      22.614651
+     ]
+    ]
+   }
+  }
+ }
+}

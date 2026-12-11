@@ -12,6 +12,10 @@ canal_1989 = [tuple(c) for c in json.loads((ROOT/"data/intermediate/canal_1989_t
 _s45 = json.loads((ROOT/"data/intermediate/stream_1945_traced.json").read_text())
 s45_main, s45_east = [tuple(c) for c in _s45["main"]], [tuple(c) for c in _s45["east"]]
 s45_south, s45_south_right, s45_south_gap = [tuple(c) for c in _s45["south"]], [tuple(c) for c in _s45["south_right"]], [tuple(c) for c in _s45["south_gap"]]
+# 第三輪：本流段往西一路到愛河匯流口的下游段 / Round 3: the lower reach from the main reach west to the Love River
+_low = json.loads((ROOT/"data/intermediate/stream_lower_reach_to_love_river_traced.json").read_text())["sections"]
+s_low_1945 = [tuple(c) for c in _low["link_1945"]] + [tuple(c) for c in _low["channel_1945"]][1:]
+s_low_hidden, s_low_mouth = [tuple(c) for c in _low["hidden_1955"]], [tuple(c) for c in _low["mouth_1945"]]
 # 送電線仍是第一輪在未校正 1989 圖上讀的座標，套用 1989 全圖校正量（往東 3.5 m、往南 −9.4 m）
 # Power lines are still round-1 readings from the raw 1989 map, shifted by the 1989 global offset
 _g = ov[1989]["registration"]["global_offset_m"]
@@ -35,6 +39,9 @@ F = [
  line("stream_1945_south","三塊厝溪南支（圖幅接縫以西），約為後來運河的路線","stream","1945","圖面直接判讀","1945 美軍 AMS L991 市街圖（左圖幅），以鐵道位移場校正",15,"",s45_south),
  line("stream_1945_south_right","三塊厝溪南支（圖幅接縫以東），往五塊厝","stream","1945","圖面直接判讀；右圖幅與左圖幅在此對不上","1945 美軍 AMS L991 市街圖（右圖幅），以鐵道位移場校正",25,"止於溝尾鉤狀處，以東未見河線",s45_south_right),
  line("stream_1945_south_gap","南支跨圖幅接縫的連接（不確定）","stream_uncertain","1945","推論：接縫兩側河線錯開，以直線連接示意","1945 美軍 AMS L991 市街圖",60,"1942 年圖上南支在此連續，但描線無法在 1942 圖上穩定追蹤，故只示意",s45_south_gap),
+ line("stream_lower_1945","三塊厝溪下游段（本流段西端至寬河道西端）","stream","1945","圖面直接判讀（校正後 1945 圖沿藍線與藍色填色河道描出）；1942、1955 圖同位置有河道可互證","1945 美軍 AMS L991 市街圖，以鐵道位移場校正",15,"大致即今民族路以西的運河明渠段；寬河道段兩岸平直等寬，可能已在日治時期整治（推論）；1989 年運河西段沿用這段河道",s_low_1945),
+ line("stream_lower_hidden_1955","三塊厝溪下游段（1945 年圖缺圖磚處，依 1955 年圖）","stream","1955","圖面直接判讀（校正後 1955 圖沿淡藍水域中線描出）；1942 圖雙線河道與此一致","1955 美軍 AMS 1:25000 地形圖，以鐵道位移場校正",20,"1945 年圖這一段缺 4 張圖磚；河道約沿北緯 22.6362 往西，約在東經 120.2912 轉南，再往西南接 1945 年圖可見的河口段",s_low_hidden),
+ line("stream_mouth_1945","三塊厝溪河口段（入愛河）","stream","1945","圖面直接判讀（校正後 1945 圖藍色填色河道）；1942、1955 圖同位置有河道可互證","1945 美軍 AMS L991 市街圖，以鐵道位移場校正",20,"往西南匯入愛河，匯流處 1945 年圖標 SPILLWAY；與 1989 年運河入愛河處相距約 100 m",s_low_mouth),
  line("powerline_1989","高壓輸電線路廊（今綠帶直線）","powerline","1942–1989","各版地圖皆以送電線符號繪出；用途屬地圖符號判讀，地權與撤線年代未查證","1989 經建版，套用全圖校正量；與 1942、1945、1955、1966 各版對照",20,
    "1942 年圖上屬匯向高雄變電所的送電線網；線下土地不能建築，推定因此在都市計畫劃為綠地；本輪未重描",pl_1989),
  line("powerline_1989_south","三多路以南的送電線段（往鐵路局高雄機廠）","powerline","1989","圖面直接判讀；與北段是否相連未確認","1989 經建版，套用全圖校正量",25,"本輪未重描",pl_1989_s),
@@ -66,6 +73,12 @@ EN = {
  "powerline_1989_south": ("Transmission line south of Sanduo Rd (toward the TRA Kaohsiung locomotive works)", "Read directly from the map; whether it connects to the northern segment is not confirmed", "1989 Economic Construction map with its global registration offset", "Not retraced this round"),
  "stream_1945_south_right": ("Sankuaicuo Creek, south branch east of the sheet join, toward Wukuaicuo", "Read directly from the map; the right sheet does not match the left sheet here", "1945 US Army AMS L991 city plan (right sheet), registered by a railway displacement field",
    "Ends at a hook-shaped ditch end; no channel drawn further east"),
+  "stream_lower_1945": ("Sankuaicuo Creek, lower reach (main reach's west end to the west end of the wide channel)", "Read from the map (traced along the blue line and blue-filled channel on the registered 1945 map); the 1942 and 1955 maps show a channel in the same place", "1945 US Army AMS L991 city plan, registered by a railway displacement field",
+   "Roughly today's open canal west of Minzu Rd; the wide stretch has straight, even banks and may already have been regulated in the Japanese era (inferred); the western part of the 1989 canal reuses this channel"),
+ "stream_lower_hidden_1955": ("Sankuaicuo Creek, lower reach where the 1945 map is missing tiles (from the 1955 map)", "Read from the map (centre line of the pale-blue water on the registered 1955 map); the double-line channel on the 1942 map agrees", "1955 US Army AMS 1:25,000 topographic map, registered by a railway displacement field",
+   "Four tiles of the 1945 map are missing here; the channel runs west along about 22.6362° N, turns south at about 120.2912° E, then south-west into the mouth reach visible on the 1945 map"),
+ "stream_mouth_1945": ("Sankuaicuo Creek, mouth reach (into the Love River)", "Read from the map (blue-filled channel on the registered 1945 map); the 1942 and 1955 maps show a channel in the same place", "1945 US Army AMS L991 city plan, registered by a railway displacement field",
+   "Joins the Love River to the south-west; the 1945 map labels the confluence SPILLWAY; about 100 m from where the 1989 canal enters the Love River"),
  "stream_1945_south_gap": ("South branch across the sheet join (uncertain)", "Inferred: the channel is offset across the join, so a straight link is shown", "1945 US Army AMS L991 city plan",
    "The south branch is continuous on the 1942 map, but could not be traced reliably there, so this is schematic"),
  "context_rail_e1": ("Harbour line along Kaixuan Rd (now light rail)", "Taken from the harbour railway project", "kaohsiung-harbour-rail-map data/kaohsiung-harbour-rail-1900-2024_lines.geojson, line e1", "Alignment reference and registration control line"),

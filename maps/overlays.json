@@ -9,7 +9,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,
@@ -24,28 +24,28 @@
   "registration": {
    "method": "railway_displacement_field",
    "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s, zgc",
-   "samples_used": 330,
-   "samples_total": 330,
+   "samples_used": 357,
+   "samples_total": 357,
    "samples_by_line": {
-    "zgc": 24,
+    "zgc": 66,
     "zg_s": 35,
-    "pt": 157,
-    "w1": 34,
-    "e1": 80
+    "pt": 154,
+    "w1": 35,
+    "e1": 67
    },
    "global_offset_m": {
-    "east": 22.1,
-    "south": 29.8
+    "east": 20.8,
+    "south": 29.3
    },
-   "rms_after_global_m": 14.3,
-   "rms_after_local_m": 12.2,
+   "rms_after_global_m": 14.0,
+   "rms_after_local_m": 12.0,
    "field_range_m": {
     "east": [
-     20.0,
-     27.2
+     18.0,
+     25.2
     ],
     "south": [
-     22.5,
+     22.8,
      36.9
     ]
    },
@@ -62,7 +62,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,
@@ -76,29 +76,30 @@
   "missing_tiles": 4,
   "registration": {
    "method": "railway_displacement_field",
-   "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s",
-   "samples_used": 240,
-   "samples_total": 240,
+   "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s, zgc",
+   "samples_used": 174,
+   "samples_total": 174,
    "samples_by_line": {
+    "zgc": 5,
     "zg_s": 30,
-    "pt": 119,
-    "w1": 15,
-    "e1": 76
+    "pt": 81,
+    "w1": 4,
+    "e1": 54
    },
    "global_offset_m": {
-    "east": -104.7,
-    "south": -41.4
+    "east": -109.3,
+    "south": -43.4
    },
    "rms_after_global_m": 11.5,
-   "rms_after_local_m": 10.7,
+   "rms_after_local_m": 10.8,
    "field_range_m": {
     "east": [
-     -108.6,
-     -101.1
+     -112.3,
+     -106.9
     ],
     "south": [
-     -45.3,
-     -37.9
+     -46.4,
+     -40.8
     ]
    },
    "sigma_m": 700.0
@@ -114,7 +115,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,
@@ -129,29 +130,29 @@
   "registration": {
    "method": "railway_displacement_field",
    "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s, zgc",
-   "samples_used": 265,
-   "samples_total": 265,
+   "samples_used": 276,
+   "samples_total": 276,
    "samples_by_line": {
-    "zgc": 24,
-    "zg_s": 32,
-    "pt": 139,
-    "w1": 33,
-    "e1": 37
+    "zgc": 60,
+    "zg_s": 28,
+    "pt": 127,
+    "w1": 28,
+    "e1": 33
    },
    "global_offset_m": {
-    "east": -1.8,
-    "south": 7.4
+    "east": -2.3,
+    "south": 7.1
    },
-   "rms_after_global_m": 11.9,
-   "rms_after_local_m": 10.5,
+   "rms_after_global_m": 12.2,
+   "rms_after_local_m": 11.0,
    "field_range_m": {
     "east": [
-     -3.3,
-     1.7
+     -3.2,
+     0.3
     ],
     "south": [
      1.3,
-     12.8
+     11.9
     ]
    },
    "sigma_m": 700.0
@@ -167,7 +168,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,
@@ -182,29 +183,29 @@
   "registration": {
    "method": "railway_displacement_field",
    "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s, zgc",
-   "samples_used": 256,
-   "samples_total": 263,
+   "samples_used": 274,
+   "samples_total": 281,
    "samples_by_line": {
-    "zgc": 23,
-    "zg_s": 26,
-    "pt": 110,
-    "w1": 17,
-    "e1": 80
+    "zgc": 49,
+    "zg_s": 28,
+    "pt": 109,
+    "w1": 14,
+    "e1": 74
    },
    "global_offset_m": {
-    "east": 16.5,
-    "south": 0.4
+    "east": 13.8,
+    "south": 1.1
    },
-   "rms_after_global_m": 7.1,
-   "rms_after_local_m": 5.5,
+   "rms_after_global_m": 8.1,
+   "rms_after_local_m": 6.2,
    "field_range_m": {
     "east": [
-     13.1,
-     19.6
+     10.7,
+     16.4
     ],
     "south": [
-     -2.5,
-     5.8
+     -2.4,
+     7.4
     ]
    },
    "sigma_m": 700.0
@@ -220,7 +221,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,
@@ -235,29 +236,29 @@
   "registration": {
    "method": "railway_displacement_field",
    "control": "臨港線專案 GeoJSON 的鐵道 / railways from the harbour project GeoJSON: e1, pt, w1, zg_s, zgc",
-   "samples_used": 380,
-   "samples_total": 382,
+   "samples_used": 421,
+   "samples_total": 423,
    "samples_by_line": {
-    "zgc": 24,
+    "zgc": 66,
     "zg_s": 35,
-    "pt": 159,
-    "w1": 37,
-    "e1": 125
+    "pt": 158,
+    "w1": 36,
+    "e1": 126
    },
    "global_offset_m": {
-    "east": 3.5,
-    "south": -9.4
+    "east": 1.8,
+    "south": -9.9
    },
-   "rms_after_global_m": 9.1,
-   "rms_after_local_m": 8.0,
+   "rms_after_global_m": 8.6,
+   "rms_after_local_m": 7.6,
    "field_range_m": {
     "east": [
-     -1.2,
-     5.5
+     -2.8,
+     3.8
     ],
     "south": [
      -12.9,
-     -4.2
+     -3.8
     ]
    },
    "sigma_m": 700.0
@@ -273,7 +274,7 @@
   "bounds": [
    [
     22.614,
-    120.286
+    120.278
    ],
    [
     22.644,

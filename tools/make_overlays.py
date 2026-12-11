@@ -14,7 +14,7 @@ import json, math, os, sys
 from PIL import Image
 
 REPO = sys.argv[1]
-W, E, S, N = 120.286, 120.346, 22.614, 22.644  # 範圍 / extent
+W, E, S, N = 120.278, 120.346, 22.614, 22.644  # 範圍 / extent（西界延到愛河以西，含幸福川天然河道的出口 / west edge extended past the Love River to include the natural mouth）
 LAYERS = [
     # (年份, 圖層, 副檔名, 縮放, 標題, 英文標題, 校正搜尋的先驗偏移 [往東 m, 往南 m])
     (1942, "JM25K_1942", "png", 16, "1942 日治二萬五千分一地形圖（昭和修正版）",
