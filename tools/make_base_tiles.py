@@ -30,6 +30,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site/t"
 ZMIN = 14
+PAD = 0.0005  # 與 tools/site_template.html 的 AREA.pad(-0.0005) 一致 / matches the page
 
 
 def gx(lon, z):
@@ -64,15 +65,16 @@ def main():
             sx, sy = (x1 - x0) / src.width, (y1 - y0) / src.height  # 目標像素 / 原圖像素
             im = src if z == zn else src.resize((max(1, round(src.width * sx)), max(1, round(src.height * sy))), Image.LANCZOS)
             kx, ky = im.width / (x1 - x0), im.height / (y1 - y0)
-            tx0, ty0, tx1, ty1 = int(x0 // 256), int(y0 // 256), int((x1 - 1e-6) // 256), int((y1 - 1e-6) // 256)
+            # 圖磚範圍與網頁一致：網頁把範圍往內縮 0.05%（AREA.pad(-0.0005)），範圍內每張都寫，全透明的也寫，
+            # Leaflet 才不會抓到 404。/ Same tile range as the page's slightly shrunk bounds; write every tile in it, even empty ones.
+            px, py = (x1 - x0) * PAD, (y1 - y0) * PAD
+            tx0, ty0, tx1, ty1 = int((x0 + px) // 256), int((y0 + py) // 256), int((x1 - px) // 256), int((y1 - py) // 256)
             for tx in range(tx0, tx1 + 1):
                 for ty in range(ty0, ty1 + 1):
                     # 圖磚像素 (u, v) → 原圖像素：((tx*256+u) - x0) * kx
                     tile = im.transform((256, 256), Image.AFFINE,
                                         (kx, 0, (tx * 256 - x0) * kx, 0, ky, (ty * 256 - y0) * ky),
                                         resample=Image.BILINEAR, fillcolor=(0, 0, 0, 0))
-                    if not np.asarray(tile)[..., 3].any():
-                        continue
                     d = OUT / str(o["year"]) / str(z) / str(tx)
                     d.mkdir(parents=True, exist_ok=True)
                     path = str(d / f"{ty}.webp")

@@ -4,7 +4,7 @@ python3 tools/checks/check_page.py [site]
 
 檢查 Checks：
   1. 頁面沒有 JavaScript 錯誤、沒有載入失敗的資源。No JS errors or failed requests.
-  2. 每個年份的底圖圖磚都載得到（至少一張、全部 naturalWidth > 0）。Every year's tiles load.
+  2. 每個年份的底圖圖磚都載得到（至少一張、全部 naturalWidth > 0），原生層級走遍四角四邊也沒有 404。Every year's tiles load, with no 404s at native zoom around the edges.
   3. 每條線沿線抽 8 點、每個點符號本身，用 pickAt(8 px) 都查得到自己。Every feature is pickable along its length.
   4. 圖例組數與 GROUPS 一致，每組都有符號；關掉一組後 pickAt 查不到它。Legend matches groups; hidden groups are not picked.
   5. 點一下線會開出彈出框，列出附近每一條線。A click opens a popup with a section per nearby feature.
@@ -40,7 +40,10 @@ def serve(root):
         def log_message(self, *a):
             pass
     h = functools.partial(Quiet, directory=str(root))
-    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
+    class Server(http.server.ThreadingHTTPServer):
+        def handle_error(self, *a):  # 瀏覽器中途取消請求造成的 BrokenPipe 不印 / ignore broken pipes from cancelled requests
+            pass
+    s = Server(("127.0.0.1", 0), h)
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s
 
@@ -57,7 +60,8 @@ async def main():
         pg = await b.new_page(viewport={"width": 1280, "height": 860})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("requestfailed", lambda r: errs.append("failed " + r.url))
+        # 平移時 Leaflet 會取消還沒載完的圖磚（ERR_ABORTED），那不算錯 / Leaflet aborts tiles while panning; not an error
+        pg.on("requestfailed", lambda r: "ERR_ABORTED" not in (r.failure or "") and errs.append("failed " + r.url))
         pg.on("response", lambda r: r.status >= 400 and not r.url.endswith("favicon.ico") and errs.append(f"{r.status} {r.url}"))
         await pg.goto(url)
         await pg.wait_for_timeout(1200)
@@ -70,7 +74,15 @@ async def main():
             print(f"{y}: 圖磚 tiles {t['n']}，載入失敗 failed {t['bad']}")
             if not t["n"] or t["bad"]:
                 fails.append(f"{y} 圖磚 tiles {t}")
-        await pg.evaluate("__corridorCheck.showYear(1945)")
+        # 原生層級下走遍四角與四邊中點，任何 404 都會記進 errs / at native zoom visit corners and edge midpoints; any 404 lands in errs
+        for o in await pg.evaluate("OVERLAYS.map(o=>[o.year,o.tiles.native_zoom])"):
+            await pg.evaluate(f"__corridorCheck.showYear({o[0]})")
+            for fy, fx in [(0, 0), (0, .5), (0, 1), (.5, 0), (.5, 1), (1, 0), (1, .5), (1, 1)]:
+                await pg.evaluate(f"""(()=>{{const b=AREA;__map.setView([b.getSouth()+{fy}*(b.getNorth()-b.getSouth()),b.getWest()+{fx}*(b.getEast()-b.getWest())],{o[1]},{{animate:false}})}})()""")
+                await pg.wait_for_timeout(250)
+        await pg.wait_for_timeout(500)
+        await pg.evaluate("__corridorCheck.showYear(1945);__map.fitBounds([[22.620,120.283],[22.639,120.334]],{animate:false})")
+        await pg.wait_for_timeout(500)
         r = await pg.evaluate(PICKS)
         print(f"可查詢的線與點 pickable features：{r['count'] - len(r['misses'])}/{r['count']}")
         if r["misses"]:

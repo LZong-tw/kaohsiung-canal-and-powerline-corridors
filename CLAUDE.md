@@ -33,7 +33,7 @@
 
 - **頁面只放地圖**：網頁只留年份、透明度、圖例、研究文件與 repo 連結。研究說明放在 Claude 文件「幸福川上游與高壓線綠帶：研究過程與方法」（<https://claude.ai/artifact/DAvPpoXinq9VsbFRksGBKh>），`METHODS.md` 是同步副本，兩邊一起改。
   The page holds only the map. Research notes live in the Claude document above, with `METHODS.md` as its synced copy; change both together.
-- **底圖用圖磚**：`tools/make_base_tiles.py` 切 WebP 圖磚到 `site/t/<年份>/`，提交進 repo（CI 沒有 Pillow）。沒變的圖磚不重寫：比對要拿「壓縮後的新圖磚」去比，否則壓縮誤差每次都會讓幾十張圖磚變動。頁面 CSS 保留 `width:257px` 一像素重疊與 `mix-blend-mode:normal`；圖磚 `bounds` 要往內縮一點，否則 Leaflet 會抓只碰到邊界、不存在的圖磚。
+- **底圖用圖磚**：`tools/make_base_tiles.py` 切 WebP 圖磚到 `site/t/<年份>/`，提交進 repo（CI 沒有 Pillow）。沒變的圖磚不重寫：比對要拿「壓縮後的新圖磚」去比，否則壓縮誤差每次都會讓幾十張圖磚變動。頁面 CSS 保留 `width:257px` 一像素重疊與 `mix-blend-mode:normal`；圖磚 `bounds` 要往內縮一點（`AREA.pad(-0.0005)`），`make_base_tiles.py` 的 `PAD` 用同一個值，範圍內每張都寫（全透明的也寫），兩邊對齊才不會有 404。
   Base maps are WebP tiles, committed. Compare against the compressed new tile so codec noise is not a change. Keep the 1 px overlap CSS; shrink tile bounds slightly to avoid 404s on edge tiles.
 - **點選用附近查詢**：`pickAt` 列出游標 8 px（觸控 18 px）內的所有線與點，不要改回逐條 `bindPopup`。圖層設 `interactive:false`，由地圖的 mousemove／click 統一處理。檢查入口 `window.__corridorCheck`。
   Clicks use the nearby query; do not go back to per-feature popups.
