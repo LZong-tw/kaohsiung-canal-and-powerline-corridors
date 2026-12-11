@@ -31,7 +31,7 @@ def point(id_, name, kind, period, evidence, source, acc, note, p):
 
 F = [
  line("canal_1989","二號運河（幸福川），愛河匯流口至三多路","canal","1989（暗渠段即今河道）","圖面直接判讀（校正後 1989 圖沿淡藍河道線描出）；今暗渠沿同一線為推論","1989 經建版 1:25000，以鐵道位移場校正",10,
-   "民族路以西今為明渠，以東加蓋為暗渠，上方是河南路、河北路之間的綠帶；1960–62 年截彎取直後的運河線",canal_1989),
+   "民族路以西今為明渠，以東加蓋為暗渠，上方是河南路、河北路之間的綠帶；截彎取直後的運河線（民族路以西約 1960–62 年，轉述自維基百科；以東在 1966–1989 年間，依舊圖判讀）",canal_1989),
  point("canal_end_1989","1989 年明渠上游端（三多路北側）","canal_end","1989","圖面直接判讀","1989 經建版 1:25000",10,"與市府工程簡介「自三多路……全長 5.3 公里」一致；再往上游是雨水下水道，集水區含鳳山區局部",canal_1989[-1]),
  line("stream_1945_main","三塊厝溪（天然河道）本流段","stream","1945","圖面直接判讀（校正後 1945 圖沿藍色河線描出）；1942 圖同位置有河道可互證","1945 美軍 AMS L991 市街圖，以鐵道位移場校正",15,"截彎取直前的曲流河道",s45_main),
  line("stream_1945_east","三塊厝溪東支（關帝廟北側），往五塊厝、鳳山方向","stream","1945","圖面直接判讀；1942 圖同位置有河道可互證","1945 美軍 AMS L991 市街圖，以鐵道位移場校正",20,"往東接灌溉溝，沒有單一源頭；溝渠屬於哪一條圳系未查證",s45_east),
@@ -58,7 +58,7 @@ F += [
 # 英文欄位（中英並列）。key 為 id，值為 (name_en, evidence_en, source_map_en, note_en)
 EN = {
  "canal_1989": ("Canal No. 2 (Xingfu River), from the Love River confluence to Sanduo Rd", "Read from the map (traced along the pale-blue channel on the registered 1989 map); that today's culvert follows the same line is inferred", "1989 Economic Construction map 1:25,000, registered by a railway displacement field",
-   "Open west of Minzu Rd today and culverted east of it, under the green belt between Henan Rd and Hebei Rd; canal line after the 1960–62 straightening"),
+   "Open west of Minzu Rd today and culverted east of it, under the green belt between Henan Rd and Hebei Rd; canal line after straightening (west of Minzu Rd about 1960–62, per Wikipedia; east of it between 1966 and 1989, read from old maps)"),
  "canal_end_1989": ("Upstream end of the open channel in 1989 (north side of Sanduo Rd)", "Read directly from the map", "1989 Economic Construction topographic map, 1:25,000",
    "The blue open channel stops here on the 1989 map, matching the city's project brief ('from Sanduo Rd ... 5.3 km in total'); further upstream is storm sewer, with a catchment reaching part of Fengshan District"),
  "stream_1945_main": ("Sankuaicuo Creek (natural channel), main reach", "Read from the map (traced along the blue line on the registered 1945 map); the 1942 map shows a channel in the same place", "1945 US Army AMS L991 city plan, registered by a railway displacement field",

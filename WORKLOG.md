@@ -1,5 +1,8 @@
 # 工作紀錄 Work log
 
+每輪開頭引使用者原話（第三輪起才有逐字紀錄；第一、二輪的原話沒有留下）。
+Each round opens with the user's own words (verbatim only from round 3 on; round 1–2 wording was not kept).
+
 ## 2026-12-11 第一輪 Round 1
 
 - 從使用者截圖判讀兩條紅線位置，比對 1942、1945、1955、1966、1989 舊圖。
@@ -32,6 +35,13 @@
 
 ## 第三輪 Round 3（2026-12-11）
 
+使用者原話 User's words：
+> 「找一個 Fable 去把 issue 調查完，剩的或新發現再記進 github issues 裡」
+> 「另外，你幸福川都一路畫到愛河去了，那就把幸福川的天然河道一路畫回愛河」
+> 「然後這個先不用做，拿掉，不然你的範圍又要漫延了」（頁面留言，指「三多路以南的送電線段」）
+> 「正中間那條垂直黑線是要幹嘛的？」「不是應該有那種既沒接縫又不會有損失的拼法嗎？」
+> 「既然地標只是點到你的那個圖例就不能夠用線吧」
+
 - 舊河線一路描到愛河：`tools/make_overlays.py` 西界從 120.286 延到 120.278，重跑校正與所有描線腳本；新增 `tools/tracing/trace_stream_lower_reach_to_love_river.py`，分四段（1945 藍線、1945 寬河道、1945 缺圖磚處改用 1955、1945 河口段），1942 年圖互證。舊河口約在 120.2870、22.6315 匯入愛河，與 1989 年運河入愛河處相距約 100 m。
   Traced the old channel all the way to the Love River: moved the west edge to 120.278, re-registered and retraced; new four-section lower-reach trace checked against 1942. The old mouth is about 100 m from the 1989 canal mouth.
 - 重新校正後 1945 年整體偏移從 105 m 變成 109 m（深色門檻隨範圍改變，樣點從 240 降到 174）；圖面實際只動 2–4 m，但東支、南支描線跳 23–48 m，記為 #7。
@@ -44,3 +54,22 @@
   Removed the "transmission line south of Sanduo Rd" feature at the user's request to keep the scope tight; the reading stays in issue #3.
 - 地圖頁：舊圖的無資料區（1945 年左右圖幅接縫的純黑帶約 33 m、缺圖磚的純白塊、圖外的純灰塊）以 `tools/mask_no_data.py` 設成透明，另存 `maps/web/*.webp` 給網頁用，原 JPG 不動，透明處不補任何內容。圖例符號改成和地圖上的畫法一致，地標用點、不用線。
   Map page: no-data areas of the old maps (the ~33 m black strip at the 1945 sheet join, missing-tile white, flat grey outside the sheet) are made transparent by `tools/mask_no_data.py` into `maps/web/*.webp`; JPGs are untouched and nothing is painted in. Legend symbols now match the map; landmarks are shown as points, not lines.
+
+## 第四輪 Round 4（2026-12-11）
+
+使用者原話 User's words：
+> 「都更到最新了沒，確定設計原則有追隨臨港線嗎」（之後在選項中選「全部照臨港線改」）
+> 「這個高壓電線的轉變時間點、起因，還有幸福川這兩個河道的演變，是不是都還沒有找到確切的答案？」
+
+- 比對臨港線專案的設計原則，照它改：頁面只放地圖（年份、透明度、圖例、連結），研究說明搬到 Claude 文件「幸福川上游與高壓線綠帶：研究過程與方法」，`METHODS.md` 是同步副本。
+  Followed the harbour project's design rules: the page holds only the map; research notes moved to a Claude document, with `METHODS.md` as its synced copy.
+- 底圖從整張 imageOverlay 改成 WebP 圖磚（`tools/make_base_tiles.py`），每張圖磚多蓋 1 px、取消 plus-lighter 疊色，深色模式底圖反相。只碰到範圍邊界的圖磚 Leaflet 也會去抓，範圍往內縮一點點避免 404。
+  Base maps are now WebP tiles with 1 px overlap and no plus-lighter blending; dark mode inverts the tiles. Tile bounds are shrunk slightly so Leaflet does not request edge tiles that do not exist.
+- 點選改成游標附近查詢（pickAt）：游標 8 px、觸控 18 px 內的線與點全部列出，滑過顯示名稱，點下去每條一段。
+  Clicks became a nearby query listing every feature within 8 px (18 px on touch).
+- 新增 `tools/checks/check_page.py`、`tools/checks/make_page_screenshots.py`、`FILES.md`。
+  Added the page check, the screenshot script and `FILES.md`.
+- 修正 GeoJSON 新河道備註：原寫「1960–62 年截彎取直後的運河線」，但民族路以東是 1966–1989 年間取直，改寫兩段年代並標出處。
+  Fixed the canal note: it said the line followed the 1960–62 straightening, but the reach east of Minzu Rd was straightened in 1966–1989.
+- 回答使用者：送電線撤線年與劃綠地原因、截彎取直確切年、加蓋年都還沒有文件證據（#1、#2、#4、#5），舊河線東支、南支描線不穩（#7）。
+  Told the user that the power line's removal year and zoning reason, the exact straightening and covering years are still undocumented (#1, #2, #4, #5), and the 1945 branches are unstable (#7).

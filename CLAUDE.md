@@ -6,8 +6,8 @@
   Docs, the map page and GeoJSON fields are bilingual, Chinese first with English right after. Change both together. English GeoJSON fields are in `EN` in `tools/build_geojson.py`; English map titles are in `EN` in `tools/make_overlays.py`.
 - 證據分三級：文件直接記載、圖面直接判讀、推論。寫結論時每一句都要能對到其中一級，推論要明說。
   Three evidence levels: documented, read from map, inferred. Every claim must map to one; say so when it is inferred.
-- 流程：`tools/make_overlays.py`（原圖→`maps/raw/`）→ `tools/register_maps.py`（鐵道校正→`maps/`）→ `tools/mask_no_data.py`（無資料區透明→`maps/web/`）→ `tools/tracing/*.py`（描線→`data/intermediate/`）→ `tools/build_geojson.py` → `tools/build_site.py` → `tools/checks/make_check_figures.py`。不要手改 `data/corridors.geojson` 或 `site/`，CI 會比對。
-  Pipeline: make_overlays → register_maps → mask_no_data → tracing → build_geojson → build_site → checks. Never hand-edit `data/corridors.geojson` or `site/` (CI checks).
+- 流程：`tools/make_overlays.py`（原圖→`maps/raw/`）→ `tools/register_maps.py`（鐵道校正→`maps/`）→ `tools/mask_no_data.py`（無資料區透明→`maps/web/`）→ `tools/make_base_tiles.py`（圖磚→`site/t/`）→ `tools/tracing/*.py`（描線→`data/intermediate/`）→ `tools/build_geojson.py` → `tools/build_site.py` → `tools/checks/make_check_figures.py`。不要手改 `data/corridors.geojson` 或 `site/`，CI 會比對。
+  Pipeline: make_overlays → register_maps → mask_no_data → make_base_tiles → tracing → build_geojson → build_site → checks. Never hand-edit `data/corridors.geojson` or `site/` (CI checks).
 - 所有描線都在校正後的圖（`maps/`）上做，座標即現代座標；不要在 `maps/raw/` 上讀座標。
   Trace only on registered maps in `maps/`, whose coordinates are modern; never read coordinates off `maps/raw/`.
 - 中間檔、比對圖、檢查圖都要進 repo，檔名要看得懂（例：`figures/描線檢查/新河道與舊河線_疊1966美軍地形圖.jpg`）。
@@ -28,3 +28,35 @@
   The harbour repo's `pipeline/n/PHOTO2` holds 2024 NLSC orthophoto tiles, covering only the far north of this area (above about 22.6343). List the caches before calling something blocked.
 - 每張進 repo 的圖都要有產生它的腳本；臨時行內程式畫的圖不收。
   Every figure in the repo must have a script that makes it; figures from throwaway inline code are not kept.
+
+## 頁面與文件 Page and documents（第四輪起，照臨港線專案 / from round 4, following the harbour project）
+
+- **頁面只放地圖**：網頁只留年份、透明度、圖例、研究文件與 repo 連結。研究說明放在 Claude 文件「幸福川上游與高壓線綠帶：研究過程與方法」（<https://claude.ai/artifact/DAvPpoXinq9VsbFRksGBKh>），`METHODS.md` 是同步副本，兩邊一起改。
+  The page holds only the map. Research notes live in the Claude document above, with `METHODS.md` as its synced copy; change both together.
+- **底圖用圖磚**：`tools/make_base_tiles.py` 切 WebP 圖磚到 `site/t/<年份>/`，提交進 repo（CI 沒有 Pillow）。沒變的圖磚不重寫：比對要拿「壓縮後的新圖磚」去比，否則壓縮誤差每次都會讓幾十張圖磚變動。頁面 CSS 保留 `width:257px` 一像素重疊與 `mix-blend-mode:normal`；圖磚 `bounds` 要往內縮一點，否則 Leaflet 會抓只碰到邊界、不存在的圖磚。
+  Base maps are WebP tiles, committed. Compare against the compressed new tile so codec noise is not a change. Keep the 1 px overlap CSS; shrink tile bounds slightly to avoid 404s on edge tiles.
+- **點選用附近查詢**：`pickAt` 列出游標 8 px（觸控 18 px）內的所有線與點，不要改回逐條 `bindPopup`。圖層設 `interactive:false`，由地圖的 mousemove／click 統一處理。檢查入口 `window.__corridorCheck`。
+  Clicks use the nearby query; do not go back to per-feature popups.
+- **改完頁面**：跑 `python3 tools/checks/check_page.py`，並跑 `tools/checks/make_page_screenshots.py` 看桌機、深色、手機截圖。
+  After page changes run the page check and look at the screenshots.
+- **未解問題開 GitHub issue**，解決時 commit 寫 `Fixes #N`；`ISSUES.md` 只做索引。每輪回報的「沒做」要與開著的 issue 一致。
+  Open questions are GitHub issues, closed with `Fixes #N` in the commit; `ISSUES.md` is the index.
+- **WORKLOG 每輪開頭引使用者原話**；各檔用途寫在 `FILES.md`，新增檔案要一起補。
+  Quote the user at the start of each round in WORKLOG; keep `FILES.md` up to date.
+
+## 教訓 Lessons（依輪次 by round）
+
+- 第一輪：1945 年圖目測平移 58 m，實際約 105 m。校正一定用多點控制並出檢查圖。
+  Round 1: shifted the 1945 map 58 m by eye; it was about 105 m off.
+- 第一輪：憑舊圖溝渠連續推論幸福川上游接鳳山圳，文件顯示不是。圳系歸屬要找文件。
+  Round 1: inferred an irrigation link from visual continuity; documents contradicted it.
+- 第三輪：底圖西界切掉舊河口；改範圍後要重跑整條流程並比對新舊描線。
+  Round 3: the west edge cut off the old mouth; rerun everything after changing the extent.
+- 第三輪：GeoJSON 備註寫了沒查證的路名（七賢路等），被拿掉改用座標。沒查證的地名不要寫。
+  Round 3: unverified street names went into notes; use coordinates instead.
+- 第三輪：使用者要的是「這一個範圍」，三多路以南的送電線段超出範圍被要求拿掉。延伸範圍前先問。
+  Round 3: the user asked to remove the power line south of Sanduo Rd to keep the scope tight; ask before extending scope.
+- 第四輪：使用者問「設計原則有沒有追隨臨港線」才發現頁面、圖磚、點選、FILES.md 都沒跟上。開新專案時先讀臨港線 repo 的 CLAUDE.md，逐條對照。
+  Round 4: the page had drifted from the harbour project's rules until the user asked; check that CLAUDE.md item by item at the start.
+- 第四輪：新河道備註寫「1960–62 年截彎取直後的運河線」，與第二輪自己判讀的「民族路以東 1966–1989 才取直」矛盾，到截圖才發現。新發現要回頭掃一遍所有備註與文件。
+  Round 4: a canal note contradicted the round-2 finding about the 1966–1989 straightening; after a new finding, sweep every note and document.

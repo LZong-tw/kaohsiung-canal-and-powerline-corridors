@@ -52,7 +52,12 @@
    "sigma_m": 700.0
   },
   "web_file": "web/1942_JM25K_1942_無資料區透明.webp",
-  "no_data_share": 0.0093
+  "no_data_share": 0.0093,
+  "tiles": {
+   "url": "t/1942/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 16
+  }
  },
  {
   "year": 1945,
@@ -107,7 +112,12 @@
    "sigma_m": 700.0
   },
   "web_file": "web/1945_AMCityPlan_1945_無資料區透明.webp",
-  "no_data_share": 0.1244
+  "no_data_share": 0.1244,
+  "tiles": {
+   "url": "t/1945/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 16
+  }
  },
  {
   "year": 1955,
@@ -162,7 +172,12 @@
    "sigma_m": 700.0
   },
   "web_file": "web/1955_TM25K_1955_無資料區透明.webp",
-  "no_data_share": 0.0
+  "no_data_share": 0.0,
+  "tiles": {
+   "url": "t/1955/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 15
+  }
  },
  {
   "year": 1966,
@@ -217,7 +232,12 @@
    "sigma_m": 700.0
   },
   "web_file": "web/1966_TM25K_1966_無資料區透明.webp",
-  "no_data_share": 0.0
+  "no_data_share": 0.0,
+  "tiles": {
+   "url": "t/1966/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 15
+  }
  },
  {
   "year": 1989,
@@ -272,7 +292,12 @@
    "sigma_m": 700.0
   },
   "web_file": "web/1989_TM25K_1989_無資料區透明.webp",
-  "no_data_share": 0.0
+  "no_data_share": 0.0,
+  "tiles": {
+   "url": "t/1989/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 16
+  }
  },
  {
   "year": 2024,
@@ -296,6 +321,11 @@
    "note": "現代座標，不需校正",
    "note_en": "Already in modern coordinates"
   },
-  "missing_tiles": 0
+  "missing_tiles": 0,
+  "tiles": {
+   "url": "t/2024/{z}/{x}/{y}.webp",
+   "min_zoom": 14,
+   "native_zoom": 15
+  }
  }
 ]

@@ -1,4 +1,51 @@
-# 方法 Methods
+# 幸福川上游與高壓線綠帶：研究過程與方法
+# Xingfu River and the Power-line Green Belt: Research Process and Methods
+
+這份文件是研究說明的正本，與 Claude 文件「幸福川上游與高壓線綠帶：研究過程與方法」同步（兩邊一起改）。互動地圖頁只放地圖。
+This file is the research write-up, kept in sync with the Claude doc of the same name (edit both together). The interactive map page holds only the map.
+
+## 結論 Findings
+
+高雄文化中心周邊兩條帶狀綠地：斜的那條是加蓋的二號運河（幸福川）上游，直的那條是舊高壓輸電線路廊。
+Of the two green belts near the Kaohsiung Cultural Center, the diagonal one is the covered upper Canal No. 2 (Xingfu River) and the straight one is a former high-voltage transmission corridor.
+
+### 河的終點 Where the river ends
+
+- **下游端**：河東路口接愛河。（文件直接記載）
+  **Downstream:** joins the Love River at Hedong Rd. (documented)
+- **官方起點是三多路**：市府工程簡介寫幸福川「自三多路流經民族路、中山路、中華路，一直到河東路與愛河相連接，全長共 5.3 公里」，民族路以西明渠、以東暗渠。1989 年圖上明渠也止於三多路北側、三信高商東北（約 120.3312°E, 22.6231°N）。（文件直接記載＋圖面直接判讀）
+  **Official start: Sanduo Rd.** The city's project brief says the river runs "from Sanduo Rd past Minzu, Zhongshan and Zhonghua Rds to Hedong Rd, where it joins the Love River, 5.3 km in total", open west of Minzu Rd and culverted east of it. On the 1989 map the open channel also stops just north of Sanduo Rd (about 120.3312°E, 22.6231°N). (documented + read from map)
+- **三多路以東以南是下水道**：愛河水系規劃報告（2014）寫二號運河排水路長約 6.39 km，集水區東西寬 7 km，含鳳山區局部。（文件直接記載）
+  **Beyond Sanduo Rd it is storm sewer:** a 2014 Love River drainage plan gives a drainage length of about 6.39 km and a 7 km-wide catchment including part of Fengshan District. (documented)
+- **法定身分**：愛河排水支線除鼓山運河與寶珠溝外都列為雨水下水道，二號運河在其中；是河道本身改成雨水下水道幹線，不是另外接進下水道。（文件直接記載）
+  **Legal status:** apart from the Gushan Canal and Baozhu Ditch, all Love River drainage branches, Canal No. 2 included, are storm sewers; the channel itself became a storm-sewer trunk. (documented)
+
+### 天然河道：三塊厝溪 The natural channel: Sankuaicuo Creek
+
+- 1945 年圖上，三塊厝溪在五塊厝、林德官一帶分兩支，往東接上鳳山方向的灌溉溝，沒有單一泉源。（圖面直接判讀）
+  On the 1945 map the creek splits into two branches around Wukuaicuo and Lindeguan and runs east into irrigation ditches, with no single source. (read from map)
+- **一路到愛河**：河道從本流段往西北接上一段寬河道，沿後來民族路以西的明渠段往西，約在東經 120.2912 轉南，再往西南在約 120.2870°E、22.6315°N 匯入愛河，1945 年圖在匯流處標 SPILLWAY。1945 年缺圖磚的一段以 1955 年圖補描；1942 年圖的雙線河道與整條線一致。（圖面直接判讀）
+  **All the way to the Love River:** the channel runs north-west from its main reach into a wide channel, west along what became the open canal west of Minzu Rd, turns south at about 120.2912°E, then south-west into the Love River at about 120.2870°E, 22.6315°N, where the 1945 map labels a SPILLWAY. The stretch under missing 1945 tiles is traced on the 1955 map; the 1942 double-line channel agrees with the whole line. (read from map)
+- 運河西段大致沿用舊寬河道，只把入愛河前轉南的彎截成斜線，所以舊河口與運河口相距約 100 m。（圖面直接判讀）寬河道段兩岸平直等寬，可能在日治時期已整治過。（推論）
+  The canal's western part largely reuses the old wide channel and cuts the southward bend before the mouth into a diagonal, so the old and new mouths are about 100 m apart. (read from map) The wide stretch has straight, even banks and may already have been regulated in the Japanese era. (inferred)
+- 曹公圳在鳳山車站以西接的是大港圳、寶珠溝，屬愛河另一條支線，不是幸福川。（文件直接記載）
+  West of Fengshan Station the Caogong Canal feeds the Dagang Canal and Baozhu Ditch, a different Love River branch. (documented)
+
+### 截彎取直與加蓋 Straightening and covering
+
+- 都市計畫：民國 50 年（1961）高市府建土字第 21138 號「變更三塊厝第二號運河寬度」；民國 55 年（1966）第 21425 號載明運河一帶重劃完成後興建國宅民房。（文件直接記載，經搜尋摘要讀到，未見原件）
+  Planning: the 1961 amendment "changing the width of Sankuaicuo Canal No. 2", and a 1966 amendment noting housing built after the canal-area readjustment. (documented, read via search excerpts; originals not seen)
+- 1966 年圖上民族路以西已是筆直運河，以東仍是天然河道；東段取直在 1966–1989 年間。（圖面直接判讀）工程年份與加蓋年份都沒有原始文件（GitHub issue #4、#5）。
+  On the 1966 map the canal is straight west of Minzu Rd while the natural channel remains east of it, so the eastern reach was straightened in 1966–1989. (read from map) No primary record gives the construction or covering year (issues #4, #5).
+
+### 直線為什麼變綠帶 Why the straight line is green
+
+- 1942 至 1989 年各版地圖都在同一位置畫送電線符號；1942 年圖上它屬於匯向高雄變電所的送電線網。（圖面直接判讀）
+  Every edition from 1942 to 1989 draws a transmission-line symbol in the same place; in 1942 it is part of a network converging on the Kaohsiung substation. (read from map)
+- 送電線沿約 39 公頃的格狀街區中央大道走，面積與 1941 年「林德官地區土地區劃整理」39.3002 公頃相符，送電線廊應是在區劃整理時被留成中央大道。（推論，見 issue #1）
+  The line runs down the central avenue of a gridded block of about 39 ha, matching the 39.3002 ha Lindeguan land readjustment of 1941, so the corridor was probably kept as its central avenue. (inferred; issue #1)
+- 高壓線下方不能建築，都市計畫因此劃成綠地，撤線後成為今天的綠帶。（推論：還缺都市計畫書與地籍資料，issue #1、#2）
+  Nothing could be built under the line, so the plan zoned the strip green, and it became today's belt after the line was removed. (inferred; planning and cadastral records still missing, issues #1, #2)
 
 ## 舊圖來源與裁切 Map sources and cropping
 
@@ -53,7 +100,7 @@ The prior only sets a corridor; the line follows the channel symbol: a least-cos
 不能做到的部分：臨港線專案用的 OSM 向量資料（Overpass）與大部分 z19 正射影像在本環境被擋（臨港線 repo 的 `pipeline/n/PHOTO2` 只快取到本區最北端，約 22.6343 以北），現代底圖只有 z15 點陣圖（約 4.4 m/像素），所以新河道以 1989 年圖描線、OSM 只作核對。
 Limits: the OSM vector data (Overpass) and most z19 orthophotos used by the harbour project are blocked here (the harbour repo's `pipeline/n/PHOTO2` cache only covers the far north of this area, above about 22.6343); the modern base is only z15 raster (about 4.4 m/pixel), so the new channel is traced on the 1989 map and OSM is used only as a check.
 
-## 圖上看到的新事實 New observation from the maps
+## 圖上看到的新事實 New observation from the maps（第二輪 Round 2）
 
 1966 年圖上，民族路以西已是筆直的運河，民族路以東仍是彎曲的天然河道（與 1945 年描線吻合）；到 1989 年東段才變成今天的運河線。所以「1960–62 年截彎取直」至少不涵蓋民族路以東，東段取直在 1966 至 1989 年之間（圖面直接判讀，見 `figures/描線檢查/新河道與舊河線_疊1966美軍地形圖.jpg`）。
 On the 1966 map the canal is already straight west of Minzu Rd, while east of Minzu Rd the natural meandering channel is still drawn (matching the 1945 trace); only by 1989 does the eastern part follow today's canal line. So the "1960–62 straightening" does not cover the reach east of Minzu Rd, which was straightened between 1966 and 1989 (read from the map).
@@ -74,3 +121,13 @@ On the 1966 map the canal is already straight west of Minzu Rd, while east of Mi
   1955 and 1966: thin dashed line; 1989: grey dash-dot line; same position throughout.
 - 同一張圖上的鐵道用完整鐵道符號另行繪出，所以排除鐵道。
   Railways on the same sheets are drawn with the full railway symbol, which rules out a railway.
+
+## 未解問題 Open questions
+
+逐項記在 GitHub issues，[ISSUES.md](ISSUES.md) 是索引。
+Tracked as GitHub issues; [ISSUES.md](ISSUES.md) is the index.
+
+## 資料與授權 Data and licences
+
+舊圖圖磚來自中研院「臺灣百年歷史地圖」，各圖原始授權分屬中研院（CC BY-NC）、內政部國土測繪中心（1989 經建版）、美國陸軍製圖局（AMS 圖，公有領域）。現代底圖 © OpenStreetMap contributors。描線資料為 GeoJSON（`data/corridors.geojson`），對位參考的鐵道線取自臨港線地圖專案。參考資料見 [SOURCES.md](SOURCES.md)。
+Old map tiles are from Academia Sinica's "Taiwan Historical Maps"; rights belong to Academia Sinica (CC BY-NC), the National Land Surveying and Mapping Center (1989 edition) and the US Army Map Service (AMS sheets, public domain). Modern base © OpenStreetMap contributors. Traced data is GeoJSON (`data/corridors.geojson`); railway reference lines come from the harbour railway map project. References are in [SOURCES.md](SOURCES.md).

@@ -12,11 +12,11 @@
     "evidence": "圖面直接判讀（校正後 1989 圖沿淡藍河道線描出）；今暗渠沿同一線為推論",
     "source_map": "1989 經建版 1:25000，以鐵道位移場校正",
     "accuracy_m": 10,
-    "note": "民族路以西今為明渠，以東加蓋為暗渠，上方是河南路、河北路之間的綠帶；1960–62 年截彎取直後的運河線",
+    "note": "民族路以西今為明渠，以東加蓋為暗渠，上方是河南路、河北路之間的綠帶；截彎取直後的運河線（民族路以西約 1960–62 年，轉述自維基百科；以東在 1966–1989 年間，依舊圖判讀）",
     "name_en": "Canal No. 2 (Xingfu River), from the Love River confluence to Sanduo Rd",
     "evidence_en": "Read from the map (traced along the pale-blue channel on the registered 1989 map); that today's culvert follows the same line is inferred",
     "source_map_en": "1989 Economic Construction map 1:25,000, registered by a railway displacement field",
-    "note_en": "Open west of Minzu Rd today and culverted east of it, under the green belt between Henan Rd and Hebei Rd; canal line after the 1960–62 straightening"
+    "note_en": "Open west of Minzu Rd today and culverted east of it, under the green belt between Henan Rd and Hebei Rd; canal line after straightening (west of Minzu Rd about 1960–62, per Wikipedia; east of it between 1966 and 1989, read from old maps)"
    },
    "geometry": {
     "type": "LineString",

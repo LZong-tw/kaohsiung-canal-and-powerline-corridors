@@ -1,6 +1,9 @@
+"""在一張 Web Mercator 裁切圖上裁出指定範圍並畫經緯度格線，供人工讀座標（第一輪用）。
+Crop a Web Mercator image to a box and draw a lon/lat grid for reading coordinates by eye (used in round 1).
+
+用法 Usage: make_grid_crop.py src.png W E S N cW cE cS cN step out.jpg [scale]"""
 import sys, math
 from PIL import Image, ImageDraw
-# usage: gridcrop.py src.png W E S N  cW cE cS cN step out.jpg scale
 src=sys.argv[1]; W,E,S,N=map(float,sys.argv[2:6]); cW,cE,cS,cN=map(float,sys.argv[6:10]); step=float(sys.argv[10]); out=sys.argv[11]; sc=float(sys.argv[12]) if len(sys.argv)>12 else 1
 im=Image.open(src).convert('RGB')
 def my(lat): return math.log(math.tan(math.pi/4+math.radians(lat)/2))

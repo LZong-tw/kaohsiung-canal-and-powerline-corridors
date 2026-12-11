@@ -30,8 +30,9 @@ Details and evidence are in [METHODS.md](METHODS.md) and [SOURCES.md](SOURCES.md
   Traced lines (WGS84) with period, evidence level, source map and error, in Chinese and English fields. Opens in any GIS tool (QGIS, geojson.io). See [data/README.md](data/README.md).
 - `maps/`：以鐵道校正後的舊圖（1942、1945、1955、1966、1989）、OSM 現代底圖，校正參數與殘差在 `overlays.json`；`maps/raw/` 是未校正原圖。
   Railway-registered old maps (1942, 1945, 1955, 1966, 1989), the OSM modern base, and registration parameters and residuals in `overlays.json`; `maps/raw/` holds the unregistered originals.
-- `site/`：互動地圖（Leaflet，不依賴外部圖磚，可離線開啟 `site/index.html`）。
-  Interactive map (Leaflet, no external tiles; `site/index.html` works offline).
+- `site/`：互動地圖（Leaflet，底圖是 repo 內的 WebP 圖磚 `site/t/`，不依賴外部服務）。研究說明在 [METHODS.md](METHODS.md)，頁面只放地圖。
+  Interactive map (Leaflet; base maps are WebP tiles in `site/t/`, no external services). Research notes are in [METHODS.md](METHODS.md); the page holds only the map.
+- [FILES.md](FILES.md)：每個檔案的用途。What every file is for.
 - `figures/`：`舊圖校正檢查/`（鐵道疊在校正後舊圖上）、`描線檢查/`（河道描線疊各年圖與 OSM）、`送電線判讀/`、`第一輪/`（第一輪的比對圖，留作紀錄，其中 1945 校正量是錯的）。
   `舊圖校正檢查/` registration checks, `描線檢查/` tracing checks, `送電線判讀/` power-line reading, `第一輪/` round-1 figures kept for the record (the 1945 offset there is wrong).
 - `data/intermediate/`：先驗線、描線結果、鐵道控制線等中間檔。
@@ -50,11 +51,15 @@ GitHub Pages：<https://lzong-tw.github.io/kaohsiung-canal-and-powerline-corrido
 python3 tools/make_overlays.py ../kaohsiung-harbour-rail-map        # 原圖與 OSM 底圖，需要臨港線 repo 的圖磚快取 / raw maps and OSM base from the harbour repo cache
 python3 tools/register_maps.py ../kaohsiung-harbour-rail-map/data/kaohsiung-harbour-rail-1900-2024_lines.geojson  # 鐵道校正 / railway registration
 python3 tools/mask_no_data.py  # 無資料區（接縫黑帶、缺圖磚）設透明 / make no-data areas transparent for the page
+python3 tools/make_base_tiles.py             # → site/t/ 底圖圖磚 / base map tiles
 python3 tools/tracing/trace_canal_1989.py    # 新河道 / new channel
 python3 tools/tracing/trace_stream_1945.py   # 舊河線 / old channel
+python3 tools/tracing/trace_stream_lower_reach_to_love_river.py  # 舊河線下游到愛河 / lower reach to the Love River
 python3 tools/build_geojson.py               # → data/corridors.geojson
 python3 tools/build_site.py                  # → site/
 python3 tools/checks/make_check_figures.py   # → figures/ 檢查圖 / check figures
+python3 tools/checks/check_page.py           # 頁面檢查（需要 playwright）/ page check (needs playwright)
+python3 tools/checks/make_page_screenshots.py  # → figures/頁面截圖/
 ```
 
 ## 授權 Licences
