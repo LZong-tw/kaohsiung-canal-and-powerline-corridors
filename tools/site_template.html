@@ -17,10 +17,10 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans TC","PingFa
 .mapbox{position:relative}
 #map{position:absolute;inset:0;background:#d9dcd8}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.85)}#map{background:#1b2226}}
-.hd{position:absolute;z-index:500;top:12px;left:16px;pointer-events:none;color:#14181d;text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 14px #fff}
-.hd h1{margin:0;font-size:clamp(17px,2.2vw,22px);font-weight:700;line-height:1.25}
-.hd h1 span{display:block;font-size:.7em;font-weight:500}
-.hd output{display:block;font-size:clamp(44px,7vw,72px);font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hd{position:absolute;z-index:500;top:10px;left:10px;max-width:calc(100% - 70px);pointer-events:none;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.86);color:#14181d;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.hd h1{margin:0;font-size:14px;font-weight:700;line-height:1.35}
+.hd h1 span{display:block;font-size:12px;font-weight:500;color:#5b6670}
+.hd output{font-weight:900;font-variant-numeric:tabular-nums;margin-left:.4em}
 .side{overflow:auto;border-left:1px solid var(--line);padding:16px 18px 24px}
 .side h2{font-size:14px;margin:16px 0 6px;font-weight:700}
 .side h2 span{color:var(--mute);font-weight:500;margin-left:6px}
@@ -52,14 +52,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
    At fractional zooms tiles leave 1 px gaps: overlap each tile by 1 px and drop Leaflet's plus-lighter blending */
 .leaflet-container img.leaflet-tile{mix-blend-mode:normal;width:257px!important;height:257px!important}
 /* 深色模式的標題放在最後，才蓋得過上面的 .hd / dark title rule last so it overrides .hd above */
-@media(prefers-color-scheme:dark){.hd{color:#e7ecef;text-shadow:0 0 3px #0e1418,0 0 8px #0e1418,0 0 14px #0e1418}}
+@media(prefers-color-scheme:dark){.hd{background:rgba(14,20,24,.86);color:#e7ecef}.hd h1 span{color:#9aa7b1}}
 @media(max-width:760px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62svh auto;height:auto}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="mapbox"><div id="map" aria-label="幸福川與送電線舊圖套疊地圖 Map of the Xingfu River and power line on old maps"></div>
-<div class="hd"><h1>幸福川上游與高壓線綠帶<span>Xingfu River and the Power-line Green Belt</span></h1><output id="yr"></output></div></div>
+<div class="hd"><h1>幸福川上游與高壓線綠帶<output id="yr"></output><span>Xingfu River and the Power-line Green Belt</span></h1></div></div>
 <aside class="side">
 <h2>底圖<span>Base map</span></h2>
 <div class="ticks" id="years"></div>

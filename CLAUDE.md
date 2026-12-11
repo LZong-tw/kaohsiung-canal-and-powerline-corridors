@@ -60,3 +60,5 @@
   Round 4: the page had drifted from the harbour project's rules until the user asked; check that CLAUDE.md item by item at the start.
 - 第四輪：新河道備註寫「1960–62 年截彎取直後的運河線」，與第二輪自己判讀的「民族路以東 1966–1989 才取直」矛盾，到截圖才發現。新發現要回頭掃一遍所有備註與文件。
   Round 4: a canal note contradicted the round-2 finding about the 1966–1989 straightening; after a new finding, sweep every note and document.
+- 第四輪：照抄臨港線的大年份標題（72 px），使用者說「超壓迫」。臨港線用大年份是因為它有年份滑桿、年份是主角；這裡年份只是底圖選項。照抄原則時要確認原因是否適用。
+  Round 4: copying the harbour project's huge year label crowded the map; check whether a rule's reason applies before copying it.

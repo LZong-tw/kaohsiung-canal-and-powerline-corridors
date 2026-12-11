@@ -60,6 +60,7 @@ Each round opens with the user's own words (verbatim only from round 3 on; round
 使用者原話 User's words：
 > 「都更到最新了沒，確定設計原則有追隨臨港線嗎」（之後在選項中選「全部照臨港線改」）
 > 「這個高壓電線的轉變時間點、起因，還有幸福川這兩個河道的演變，是不是都還沒有找到確切的答案？」
+> 「這最大了，你不覺得超壓迫是嗎」（指地圖左上角的大標題與巨大年份）
 
 - 比對臨港線專案的設計原則，照它改：頁面只放地圖（年份、透明度、圖例、連結），研究說明搬到 Claude 文件「幸福川上游與高壓線綠帶：研究過程與方法」，`METHODS.md` 是同步副本。
   Followed the harbour project's design rules: the page holds only the map; research notes moved to a Claude document, with `METHODS.md` as its synced copy.
@@ -73,3 +74,5 @@ Each round opens with the user's own words (verbatim only from round 3 on; round
   Fixed the canal note: it said the line followed the 1960–62 straightening, but the reach east of Minzu Rd was straightened in 1966–1989.
 - 回答使用者：送電線撤線年與劃綠地原因、截彎取直確切年、加蓋年都還沒有文件證據（#1、#2、#4、#5），舊河線東支、南支描線不穩（#7）。
   Told the user that the power line's removal year and zoning reason, the exact straightening and covering years are still undocumented (#1, #2, #4, #5), and the 1945 branches are unstable (#7).
+- 地圖左上角原本照臨港線放了 72 px 的大年份，在小視窗裡壓住地圖。改成一行小標題卡片（名稱＋年份），年份按鈕本身已標示目前年份。
+  The 72 px year in the map corner crowded the map in small windows; it is now a compact one-line title card.
