@@ -49,6 +49,7 @@ GitHub Pages：<https://lzong-tw.github.io/kaohsiung-canal-and-powerline-corrido
 ```
 python3 tools/make_overlays.py ../kaohsiung-harbour-rail-map        # 原圖與 OSM 底圖，需要臨港線 repo 的圖磚快取 / raw maps and OSM base from the harbour repo cache
 python3 tools/register_maps.py ../kaohsiung-harbour-rail-map/data/kaohsiung-harbour-rail-1900-2024_lines.geojson  # 鐵道校正 / railway registration
+python3 tools/mask_no_data.py  # 無資料區（接縫黑帶、缺圖磚）設透明 / make no-data areas transparent for the page
 python3 tools/tracing/trace_canal_1989.py    # 新河道 / new channel
 python3 tools/tracing/trace_stream_1945.py   # 舊河線 / old channel
 python3 tools/build_geojson.py               # → data/corridors.geojson

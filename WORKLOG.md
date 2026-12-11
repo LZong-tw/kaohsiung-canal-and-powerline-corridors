@@ -42,3 +42,5 @@
   Fixed extent, registration figures and cache/orthophoto notes in METHODS.md; removed an orthophoto figure that had no script.
 - 依使用者要求拿掉 GeoJSON 與地圖頁上的「三多路以南的送電線段」（`powerline_1989_south`），避免範圍擴張；相關判讀保留在 issue #3。
   Removed the "transmission line south of Sanduo Rd" feature at the user's request to keep the scope tight; the reading stays in issue #3.
+- 地圖頁：舊圖的無資料區（1945 年左右圖幅接縫的純黑帶約 33 m、缺圖磚的純白塊、圖外的純灰塊）以 `tools/mask_no_data.py` 設成透明，另存 `maps/web/*.webp` 給網頁用，原 JPG 不動，透明處不補任何內容。圖例符號改成和地圖上的畫法一致，地標用點、不用線。
+  Map page: no-data areas of the old maps (the ~33 m black strip at the 1945 sheet join, missing-tile white, flat grey outside the sheet) are made transparent by `tools/mask_no_data.py` into `maps/web/*.webp`; JPGs are untouched and nothing is painted in. Legend symbols now match the map; landmarks are shown as points, not lines.

@@ -6,8 +6,8 @@
   Docs, the map page and GeoJSON fields are bilingual, Chinese first with English right after. Change both together. English GeoJSON fields are in `EN` in `tools/build_geojson.py`; English map titles are in `EN` in `tools/make_overlays.py`.
 - 證據分三級：文件直接記載、圖面直接判讀、推論。寫結論時每一句都要能對到其中一級，推論要明說。
   Three evidence levels: documented, read from map, inferred. Every claim must map to one; say so when it is inferred.
-- 流程：`tools/make_overlays.py`（原圖→`maps/raw/`）→ `tools/register_maps.py`（鐵道校正→`maps/`）→ `tools/tracing/*.py`（描線→`data/intermediate/`）→ `tools/build_geojson.py` → `tools/build_site.py` → `tools/checks/make_check_figures.py`。不要手改 `data/corridors.geojson` 或 `site/`，CI 會比對。
-  Pipeline: make_overlays → register_maps → tracing → build_geojson → build_site → checks. Never hand-edit `data/corridors.geojson` or `site/` (CI checks).
+- 流程：`tools/make_overlays.py`（原圖→`maps/raw/`）→ `tools/register_maps.py`（鐵道校正→`maps/`）→ `tools/mask_no_data.py`（無資料區透明→`maps/web/`）→ `tools/tracing/*.py`（描線→`data/intermediate/`）→ `tools/build_geojson.py` → `tools/build_site.py` → `tools/checks/make_check_figures.py`。不要手改 `data/corridors.geojson` 或 `site/`，CI 會比對。
+  Pipeline: make_overlays → register_maps → mask_no_data → tracing → build_geojson → build_site → checks. Never hand-edit `data/corridors.geojson` or `site/` (CI checks).
 - 所有描線都在校正後的圖（`maps/`）上做，座標即現代座標；不要在 `maps/raw/` 上讀座標。
   Trace only on registered maps in `maps/`, whose coordinates are modern; never read coordinates off `maps/raw/`.
 - 中間檔、比對圖、檢查圖都要進 repo，檔名要看得懂（例：`figures/描線檢查/新河道與舊河線_疊1966美軍地形圖.jpg`）。

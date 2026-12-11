@@ -50,7 +50,9 @@
     ]
    },
    "sigma_m": 700.0
-  }
+  },
+  "web_file": "web/1942_JM25K_1942_無資料區透明.webp",
+  "no_data_share": 0.0093
  },
  {
   "year": 1945,
@@ -103,7 +105,9 @@
     ]
    },
    "sigma_m": 700.0
-  }
+  },
+  "web_file": "web/1945_AMCityPlan_1945_無資料區透明.webp",
+  "no_data_share": 0.1244
  },
  {
   "year": 1955,
@@ -156,7 +160,9 @@
     ]
    },
    "sigma_m": 700.0
-  }
+  },
+  "web_file": "web/1955_TM25K_1955_無資料區透明.webp",
+  "no_data_share": 0.0
  },
  {
   "year": 1966,
@@ -209,7 +215,9 @@
     ]
    },
    "sigma_m": 700.0
-  }
+  },
+  "web_file": "web/1966_TM25K_1966_無資料區透明.webp",
+  "no_data_share": 0.0
  },
  {
   "year": 1989,
@@ -262,7 +270,9 @@
     ]
    },
    "sigma_m": 700.0
-  }
+  },
+  "web_file": "web/1989_TM25K_1989_無資料區透明.webp",
+  "no_data_share": 0.0
  },
  {
   "year": 2024,

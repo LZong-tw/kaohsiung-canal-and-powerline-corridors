@@ -23,7 +23,7 @@ ul{padding-left:18px;margin:6px 0}
 .row{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
 .row input[type=range]{flex:1}
 .lyr label{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin:5px 0;cursor:pointer}
-.sw{display:inline-block;flex:none;width:22px;height:0;border-top:3px solid;margin-top:9px}
+.sw{flex:none;margin-top:2px}
 .note{font-size:12.5px;color:var(--muted)}
 .en{display:block;color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:2px}
 h1 .en,h2 .en{display:inline;font-weight:500;margin-left:6px}
@@ -88,7 +88,7 @@ map.attributionControl.setPrefix(false).addAttribution('舊圖 Old maps：中研
 let current=null, opacity=0.85;
 const yearsEl=document.getElementById('years'), corr=document.getElementById('corr');
 const layersByYear={};
-OVERLAYS.forEach(o=>{layersByYear[o.year]=L.imageOverlay('maps/'+o.file,o.bounds,{opacity})});
+OVERLAYS.forEach(o=>{layersByYear[o.year]=L.imageOverlay('maps/'+(o.web_file||o.file),o.bounds,{opacity})});
 function showYear(y){
   if(current){map.removeLayer(current)}
   current = y? layersByYear[y]:null;
@@ -114,14 +114,19 @@ const STY={
  context_rail:{color:'#222',weight:2.5,opacity:.8}
 };
 const GROUPS=[
- {key:'canal',label:'新河道：二號運河（幸福川）與 1989 年明渠終點',en:'New channel: Canal No. 2 (Xingfu River) and the 1989 end of the open channel',kinds:['canal','canal_end'],color:'#1f5fbf',on:true},
- {key:'stream',label:'舊河線：1945 三塊厝溪天然河道（截彎取直前）',en:'Old channel: 1945 Sankuaicuo Creek before straightening',kinds:['stream','stream_uncertain'],color:'#7a3db8',on:true},
- {key:'power',label:'高壓輸電線路廊（今直線綠帶）',en:'High-voltage line corridor (today\'s straight green belt)',kinds:['powerline'],color:'#c2410c',on:true},
- {key:'rail',label:'對位參考：凱旋路臨港線、屏東線',en:'Alignment reference: Kaixuan Rd harbour line, Pingtung Line',kinds:['context_rail'],color:'#222',on:true},
- {key:'lm',label:'地標（約略位置）',en:'Landmarks (approximate)',kinds:['landmark'],color:'#444',on:true}
+ {key:'canal',label:'新河道：二號運河（幸福川）與 1989 年明渠終點',en:'New channel: Canal No. 2 (Xingfu River) and the 1989 end of the open channel',kinds:['canal','canal_end'],sw:['line:canal','end'],on:true},
+ {key:'stream',label:'舊河線：1945 三塊厝溪天然河道（截彎取直前）',en:'Old channel: 1945 Sankuaicuo Creek before straightening',kinds:['stream','stream_uncertain'],sw:['line:stream'],on:true},
+ {key:'power',label:'高壓輸電線路廊（今直線綠帶）',en:'High-voltage line corridor (today\'s straight green belt)',kinds:['powerline'],sw:['line:powerline'],on:true},
+ {key:'rail',label:'對位參考：凱旋路臨港線、屏東線',en:'Alignment reference: Kaixuan Rd harbour line, Pingtung Line',kinds:['context_rail'],sw:['line:context_rail'],on:true},
+ {key:'lm',label:'地標（約略位置）',en:'Landmarks (approximate)',kinds:['landmark'],sw:['point'],on:true}
 ];
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function popup(p){return `<b>${esc(p.name)}</b><br><i>${esc(p.name_en)}</i><br>年代 Period：${esc(p.period)}<br>證據：${esc(p.evidence)}<br>Evidence: ${esc(p.evidence_en)}<br>來源：${esc(p.source_map)}<br>Source: ${esc(p.source_map_en)}<br>誤差 Error：± ${esc(p.accuracy_m)} m${p.note?'<br>'+esc(p.note):''}${p.note_en?'<br>'+esc(p.note_en):''}`}
+// 圖例符號與地圖上的實際畫法一致：線就畫線，點就畫點 / legend symbols match the map: lines as lines, points as points
+function swatch(spec){return '<svg class="sw" width="'+(spec.length*26)+'" height="18" aria-hidden="true">'+spec.map((k,i)=>{const x=i*26;
+  if(k==='point')return `<circle cx="${x+11}" cy="9" r="5" fill="#fff" stroke="#333" stroke-width="2"/>`;
+  if(k==='end')return `<circle cx="${x+11}" cy="9" r="7" fill="#fff" stroke="#b91c1c" stroke-width="3"/>`;
+  const st=STY[k.slice(5)];return `<line x1="${x}" y1="9" x2="${x+22}" y2="9" stroke="${st.color}" stroke-width="${st.weight}" stroke-opacity="${st.opacity}"${st.dashArray?` stroke-dasharray="${st.dashArray}"`:''}/>`;}).join('')+'</svg>'}
 const lyrEl=document.getElementById('lyr');
 GROUPS.forEach(g=>{
   const fc={type:'FeatureCollection',features:DATA.features.filter(f=>g.kinds.includes(f.properties.kind))};
@@ -134,7 +139,7 @@ GROUPS.forEach(g=>{
   });
   if(g.on)layer.addTo(map);
   const lab=document.createElement('label');
-  lab.innerHTML=`<input type="checkbox" ${g.on?'checked':''}><span class="sw" style="border-color:${g.color}"></span><span>${esc(g.label)}<span class="en">${esc(g.en)}</span></span>`;
+  lab.innerHTML=`<input type="checkbox" ${g.on?'checked':''}>${swatch(g.sw)}<span>${esc(g.label)}<span class="en">${esc(g.en)}</span></span>`;
   lab.querySelector('input').onchange=e=>e.target.checked?layer.addTo(map):map.removeLayer(layer);
   lyrEl.appendChild(lab);
 });
