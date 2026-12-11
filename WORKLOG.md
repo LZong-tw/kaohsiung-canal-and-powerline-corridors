@@ -40,3 +40,5 @@
   Investigated the ten open questions; findings and gaps are in issues #1–#10, new ones in #11. The power-line straight fit is in the repo but not yet in the GeoJSON.
 - 修正 METHODS.md 的範圍、校正數值、快取與正射說明；移除一張沒有腳本的正射套疊圖。
   Fixed extent, registration figures and cache/orthophoto notes in METHODS.md; removed an orthophoto figure that had no script.
+- 依使用者要求拿掉 GeoJSON 與地圖頁上的「三多路以南的送電線段」（`powerline_1989_south`），避免範圍擴張；相關判讀保留在 issue #3。
+  Removed the "transmission line south of Sanduo Rd" feature at the user's request to keep the scope tight; the reading stays in issue #3.

@@ -21,7 +21,6 @@ s_low_hidden, s_low_mouth = [tuple(c) for c in _low["hidden_1955"]], [tuple(c) f
 _g = ov[1989]["registration"]["global_offset_m"]
 def _unshift(pts): return [(round(x - _g["east"] / 102700, 5), round(y + _g["south"] / 110800, 5)) for x, y in pts]
 pl_1989 = _unshift([(120.31719,22.63743),(120.31787,22.63527),(120.31846,22.63392),(120.31895,22.63248),(120.31934,22.63176),(120.31973,22.63086),(120.32002,22.62986),(120.32041,22.62903),(120.32047,22.62891),(120.32089,22.62752),(120.32122,22.62623),(120.32154,22.62504),(120.32186,22.62425),(120.32213,22.62356)])
-pl_1989_s = _unshift([(120.32739,22.62100),(120.3285,22.62039),(120.33158,22.61879)])
 rail_e1 = [(120.3227,22.6276),(120.3222,22.6288),(120.3212,22.6314),(120.3196,22.6355),(120.3173,22.6386)]
 rail_pt = [(120.3142,22.6388),(120.3177,22.6386),(120.3264,22.6371)]
 
@@ -44,7 +43,6 @@ F = [
  line("stream_mouth_1945","三塊厝溪河口段（入愛河）","stream","1945","圖面直接判讀（校正後 1945 圖藍色填色河道）；1942、1955 圖同位置有河道可互證","1945 美軍 AMS L991 市街圖，以鐵道位移場校正",20,"往西南匯入愛河，匯流處 1945 年圖標 SPILLWAY；與 1989 年運河入愛河處相距約 100 m",s_low_mouth),
  line("powerline_1989","高壓輸電線路廊（今綠帶直線）","powerline","1942–1989","各版地圖皆以送電線符號繪出；用途屬地圖符號判讀，地權與撤線年代未查證","1989 經建版，套用全圖校正量；與 1942、1945、1955、1966 各版對照",20,
    "1942 年圖上屬匯向高雄變電所的送電線網；線下土地不能建築，推定因此在都市計畫劃為綠地；本輪未重描",pl_1989),
- line("powerline_1989_south","三多路以南的送電線段（往鐵路局高雄機廠）","powerline","1989","圖面直接判讀；與北段是否相連未確認","1989 經建版，套用全圖校正量",25,"本輪未重描",pl_1989_s),
 ]
 for _id, _ln in json.loads((ROOT/"data/intermediate/context_railways_from_harbour_project.json").read_text())["lines"].items():
     if _id in ("pt", "e1"):
@@ -70,7 +68,6 @@ EN = {
  "stream_1945_south": ("Sankuaicuo Creek, south branch west of the sheet join, roughly the later canal route", "Read directly from the map", "1945 US Army AMS L991 city plan (left sheet), registered by a railway displacement field", ""),
  "powerline_1989": ("High-voltage transmission line corridor (today's straight green belt)", "Drawn with the transmission-line symbol on every edition; land ownership and removal date not verified", "1989 Economic Construction map with its global registration offset; compared with 1942, 1945, 1955, 1966 editions",
    "On the 1942 map it belongs to a network of lines converging on the Kaohsiung substation; land under the line could not be built on, which is inferred to be why it was zoned as green space; not retraced this round"),
- "powerline_1989_south": ("Transmission line south of Sanduo Rd (toward the TRA Kaohsiung locomotive works)", "Read directly from the map; whether it connects to the northern segment is not confirmed", "1989 Economic Construction map with its global registration offset", "Not retraced this round"),
  "stream_1945_south_right": ("Sankuaicuo Creek, south branch east of the sheet join, toward Wukuaicuo", "Read directly from the map; the right sheet does not match the left sheet here", "1945 US Army AMS L991 city plan (right sheet), registered by a railway displacement field",
    "Ends at a hook-shaped ditch end; no channel drawn further east"),
   "stream_lower_1945": ("Sankuaicuo Creek, lower reach (main reach's west end to the west end of the wide channel)", "Read from the map (traced along the blue line and blue-filled channel on the registered 1945 map); the 1942 and 1955 maps show a channel in the same place", "1945 US Army AMS L991 city plan, registered by a railway displacement field",

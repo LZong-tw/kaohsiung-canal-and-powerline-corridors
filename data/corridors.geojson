@@ -2109,40 +2109,6 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "powerline_1989_south",
-    "name": "三多路以南的送電線段（往鐵路局高雄機廠）",
-    "kind": "powerline",
-    "period": "1989",
-    "evidence": "圖面直接判讀；與北段是否相連未確認",
-    "source_map": "1989 經建版，套用全圖校正量",
-    "accuracy_m": 25,
-    "note": "本輪未重描",
-    "name_en": "Transmission line south of Sanduo Rd (toward the TRA Kaohsiung locomotive works)",
-    "evidence_en": "Read directly from the map; whether it connects to the northern segment is not confirmed",
-    "source_map_en": "1989 Economic Construction map with its global registration offset",
-    "note_en": "Not retraced this round"
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      120.32737,
-      22.62091
-     ],
-     [
-      120.32848,
-      22.6203
-     ],
-     [
-      120.33156,
-      22.6187
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
     "id": "context_rail_pt",
     "name": "屏東線（地下化前）",
     "kind": "context_rail",
