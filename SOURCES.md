@@ -29,3 +29,7 @@
 
 - 中研院人社中心「臺灣百年歷史地圖」WMTS 圖層 JM25K_1942、AMCityPlan_1945、TM25K_1955、TM25K_1966、TM25K_1989。本專案使用的是臨港線專案已快取的圖磚。
   Academia Sinica RCHSS "Taiwan Historical Maps" WMTS layers JM25K_1942, AMCityPlan_1945, TM25K_1955, TM25K_1966, TM25K_1989, used from the harbour railway project's tile cache.
+- OpenStreetMap 圖磚（z15，臨港線專案網站已快取），© OpenStreetMap contributors，ODbL。作現代底圖與新河道核對。
+  OpenStreetMap tiles (z15, cached by the harbour project's site), © OpenStreetMap contributors, ODbL. Used as the modern base and to check the new channel.
+- 臨港線專案的鐵道 GeoJSON（kaohsiung-harbour-rail-map），作舊圖校正的控制線。
+  The harbour railway project's GeoJSON, used as registration control.

@@ -14,3 +14,18 @@
   Corrected an earlier inference: the western Caogong Canal feeds the Dagang Canal and Baozhu Ditch, not the Xingfu River.
 - 建互動地圖頁與本 repo；之後改為中英並列（文件、地圖頁、GeoJSON 欄位）。
   Built the interactive map and this repo; then made docs, map page and GeoJSON fields bilingual (Chinese and English).
+
+## 2026-12-11 第二輪 Round 2
+
+- 文件、地圖頁、GeoJSON 欄位改為中英並列；修正年代按鈕在深色模式白字白底。
+  Made docs, map page and GeoJSON fields bilingual; fixed white-on-white year buttons in dark mode.
+- 範圍往西延伸到愛河匯流口；加入 OSM 現代底圖（臨港線專案快取的 z15 圖磚）。
+  Extended the area west to the Love River confluence; added an OSM modern base.
+- 各年舊圖改以鐵道位移場校正。發現第一輪 1945 年圖校正量少了約 47 m。
+  Registered every old map with a railway displacement field; found the round-1 1945 correction was about 47 m short.
+- 新河道在校正後 1989 年圖上沿河道符號重描，從愛河到三多路；舊河線在校正後 1945 年圖上重描，並以 1942 年圖互證。
+  Retraced the new channel on the registered 1989 map (Love River to Sanduo Rd) and the old channel on the registered 1945 map, cross-checked on 1942.
+- 新發現：1966 年民族路以東仍是天然河道，東段取直在 1966–1989 年間。
+  New: in 1966 the reach east of Minzu Rd was still natural; it was straightened in 1966–1989.
+- 中間檔放 `data/intermediate/`、未校正原圖放 `maps/raw/`、檢查圖依用途分資料夾放 `figures/`。
+  Intermediate files in `data/intermediate/`, raw maps in `maps/raw/`, check figures by purpose under `figures/`.

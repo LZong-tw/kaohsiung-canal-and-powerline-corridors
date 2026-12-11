@@ -28,14 +28,16 @@ Details and evidence are in [METHODS.md](METHODS.md) and [SOURCES.md](SOURCES.md
 
 - `data/corridors.geojson`：描線成果（WGS84），每條線附年代、證據等級、來源圖、誤差，中英欄位並列。任何 GIS 軟體（QGIS、geojson.io）都能開啟編輯。說明見 [data/README.md](data/README.md)。
   Traced lines (WGS84) with period, evidence level, source map and error, in Chinese and English fields. Opens in any GIS tool (QGIS, geojson.io). See [data/README.md](data/README.md).
-- `maps/`：裁切好的舊圖（1942、1945、1955、1966、1989）與對位參數 `overlays.json`。
-  Cropped old maps (1942, 1945, 1955, 1966, 1989) and their alignment parameters in `overlays.json`.
+- `maps/`：以鐵道校正後的舊圖（1942、1945、1955、1966、1989）、OSM 現代底圖，校正參數與殘差在 `overlays.json`；`maps/raw/` 是未校正原圖。
+  Railway-registered old maps (1942, 1945, 1955, 1966, 1989), the OSM modern base, and registration parameters and residuals in `overlays.json`; `maps/raw/` holds the unregistered originals.
 - `site/`：互動地圖（Leaflet，不依賴外部圖磚，可離線開啟 `site/index.html`）。
   Interactive map (Leaflet, no external tiles; `site/index.html` works offline).
-- `figures/`：考證用的比對圖與套疊檢查圖。
-  Comparison figures and overlay checks.
-- `tools/`：產生上述檔案的程式。
-  Scripts that generate all of the above.
+- `figures/`：`舊圖校正檢查/`（鐵道疊在校正後舊圖上）、`描線檢查/`（河道描線疊各年圖與 OSM）、`送電線判讀/`、`第一輪/`（第一輪的比對圖，留作紀錄，其中 1945 校正量是錯的）。
+  `舊圖校正檢查/` registration checks, `描線檢查/` tracing checks, `送電線判讀/` power-line reading, `第一輪/` round-1 figures kept for the record (the 1945 offset there is wrong).
+- `data/intermediate/`：先驗線、描線結果、鐵道控制線等中間檔。
+  Priors, traced lines and railway control lines.
+- `tools/`：`make_overlays.py`、`register_by_railways.py`、`register_maps.py`、`tracing/`、`build_geojson.py`、`build_site.py`、`checks/`。
+  The pipeline scripts.
 
 ## 網站 Website
 
@@ -45,14 +47,19 @@ GitHub Pages：<https://lzong-tw.github.io/kaohsiung-canal-and-powerline-corrido
 ## 重建 Rebuild
 
 ```
-python3 tools/make_overlays.py ../kaohsiung-harbour-rail-map/pipeline/h   # 需要臨港線專案的圖磚快取 / needs the harbour project's tile cache
-python3 tools/build_geojson.py      # 描線座標 → data/corridors.geojson / traced coordinates → GeoJSON
-python3 tools/build_site.py         # → site/
-python3 tools/make_check_figures.py # → figures/ 套疊檢查圖 / overlay checks
+python3 tools/make_overlays.py ../kaohsiung-harbour-rail-map        # 原圖與 OSM 底圖，需要臨港線 repo 的圖磚快取 / raw maps and OSM base from the harbour repo cache
+python3 tools/register_maps.py ../kaohsiung-harbour-rail-map/data/kaohsiung-harbour-rail-1900-2024_lines.geojson  # 鐵道校正 / railway registration
+python3 tools/tracing/trace_canal_1989.py    # 新河道 / new channel
+python3 tools/tracing/trace_stream_1945.py   # 舊河線 / old channel
+python3 tools/build_geojson.py               # → data/corridors.geojson
+python3 tools/build_site.py                  # → site/
+python3 tools/checks/make_check_figures.py   # → figures/ 檢查圖 / check figures
 ```
 
 ## 授權 Licences
 
+- 現代底圖：© OpenStreetMap contributors（ODbL）。
+  Modern base: © OpenStreetMap contributors (ODbL).
 - 描線資料與程式：CC BY 4.0。
   Traced data and code: CC BY 4.0.
 - 舊圖：取自中研院「臺灣百年歷史地圖」圖磚。日治地形圖與圖磚服務依中研院授權（CC BY-NC）；1989 經建版著作權屬內政部國土測繪中心；美軍 AMS 圖為美國政府著作。`maps/` 只供研究對照，再利用請依原授權。

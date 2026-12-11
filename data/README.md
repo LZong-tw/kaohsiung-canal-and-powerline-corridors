@@ -9,12 +9,21 @@
 |---|---|---|
 | id | 穩定識別碼 | Stable identifier |
 | name / name_en | 名稱 | Name |
-| kind | canal（運河）、canal_end（明渠端點）、stream（天然河道）、powerline（送電線）、context_rail（對位參考鐵道）、landmark（地標） | canal, canal_end (end of open channel), stream (natural channel), powerline, context_rail (alignment reference), landmark |
+| kind | canal（運河）、canal_end（明渠端點）、stream（天然河道）、stream_uncertain（不確定的連接）、powerline（送電線）、context_rail（對位參考鐵道）、landmark（地標） | canal, canal_end (end of open channel), stream (natural channel), stream_uncertain (uncertain link), powerline, context_rail (alignment reference), landmark |
 | period | 這條線所代表的年代 | Period the line represents |
 | evidence / evidence_en | 證據等級：「圖面直接判讀」或附註推論、未查證之處 | Evidence level: read from the map, or notes on inference and unverified points |
 | source_map / source_map_en | 描線所根據的舊圖 | Old map the line was traced from |
 | accuracy_m | 估計位置誤差（公尺） | Estimated position error (metres) |
 | note / note_en | 補充 | Notes |
 
-座標為 WGS84 經緯度。1945 年的線已套用 `maps/overlays.json` 的位移校正；其他年份未校正，誤差見 accuracy_m。
-Coordinates are WGS84 lon/lat. The 1945 lines have the offset from `maps/overlays.json` applied; other years are uncorrected, with the error given in accuracy_m.
+座標為 WGS84 經緯度，都是在以鐵道校正後的舊圖上描出，已是現代座標；誤差見 accuracy_m。
+Coordinates are WGS84 lon/lat, traced on railway-registered maps, so they are modern coordinates; errors are in accuracy_m.
+
+## intermediate/ 中間檔 Intermediate files
+
+| 檔案 File | 內容 Content |
+|---|---|
+| `canal_prior_1989.json` | 新河道描線用的先驗線 / prior for the new channel |
+| `canal_1989_traced.json` | 新河道描線結果 / traced new channel |
+| `stream_1945_traced.json` | 舊河線描線結果（本流、東支、南支左右段、接縫連接）/ traced old channel |
+| `context_railways_from_harbour_project.json` | 從臨港線專案裁出的鐵道線，作校正控制與對位參考 / railways from the harbour project, used as control and reference |
