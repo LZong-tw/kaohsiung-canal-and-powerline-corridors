@@ -52,7 +52,7 @@ Of the two green belts near the Kaohsiung Cultural Center, the diagonal one is t
 兩條綠帶裡，只有斜線的明渠段有一次有文件的命名；兩條綠帶本身（加蓋段、直線段）都沒有找到正式公園名或命名年。
 Of the two belts, only the open reach of the diagonal one has a documented naming; neither belt itself (the covered reach, the straight belt) has an official park name or naming year that could be found.
 
-### 斜線：三塊厝溪 → 二號運河 → 幸福川 The diagonal: Sankuaicuo Creek → Canal No. 2 → Xingfu River
+### 斜線：三塊厝溪、二號運河、幸福川 The diagonal: Sankuaicuo Creek, Canal No. 2, Xingfu River
 
 - **舊名**：上游稱𩻸港、下游稱三塊厝港，另有大港溪、𩻸港圳、大港圳、三塊厝溪等稱呼。（維基百科引日治都市計畫說明書，二手；原件未見）
   **Old names:** Deng-kang (𩻸港) for the upper reach and Sankuaicuo-kang for the lower, also Dagang Creek, Deng-kang/Dagang ditch and Sankuaicuo Creek. (Wikipedia citing the Japanese-era city plan; secondhand, original not seen)
