@@ -16,11 +16,14 @@ SHOTS = [  # 檔名, 視窗, 深色, 年份, 視角（None＝預設全圖）
     ("手機_1945美軍市街圖", (390, 844), False, 1945, None),
     ("圖磚接縫檢查_小數縮放17點5_1942日治地形圖", (1280, 800), False, 1942, (22.6330, 120.2990, 17.5)),
     ("點選附近查詢_新河道與舊河線交會處_1955", (1280, 800), False, 1955, (22.6300, 120.3170, 16.5)),
+    ("點選附近查詢_直線綠帶命名史展開_2024", (1280, 800), False, 2024, (22.6290, 120.3200, 16.5)),
 ]
-# 這張要點在新河道上，開出附近查詢的彈出框 / for this one, click on the canal to open the nearby-query popup
-CLICK = {"點選附近查詢_新河道與舊河線交會處_1955"}
-CLICK_JS = """() => {const l = __corridorCheck.features.find(f => f._p.kind === 'canal');
-  const pt = __map.latLngToContainerPoint([22.6300, 120.3170]); let best = null, bd = 1e9;
+# 這兩張要點在線上開出附近查詢的彈出框；第二張再展開命名史
+# These two click on a line to open the nearby-query popup; the second also opens the naming history
+CLICK = {"點選附近查詢_新河道與舊河線交會處_1955": ("canal", 22.6300, 120.3170, False),
+         "點選附近查詢_直線綠帶命名史展開_2024": ("powerline", 22.6290, 120.3200, True)}
+CLICK_JS = """([kind, lat, lon]) => {const l = __corridorCheck.features.find(f => f._p.kind === kind);
+  const pt = __map.latLngToContainerPoint([lat, lon]); let best = null, bd = 1e9;
   for (const part of l._parts) for (const p of part) {const c = __map.layerPointToContainerPoint(p); const d = c.distanceTo(pt); if (d < bd) {bd = d; best = c}}
   const r = document.getElementById('map').getBoundingClientRect(); return [r.x + best.x, r.y + best.y]}"""
 
@@ -54,8 +57,12 @@ async def main():
                 await pg.evaluate(f"__map.setView([{view[0]},{view[1]}],{view[2]},{{animate:false}})")
             await pg.wait_for_timeout(1500)
             if name in CLICK:
-                await pg.mouse.click(*(await pg.evaluate(CLICK_JS)))
+                kind, lat, lon, open_naming = CLICK[name]
+                await pg.mouse.click(*(await pg.evaluate(CLICK_JS, [kind, lat, lon])))
                 await pg.wait_for_timeout(400)
+                if open_naming:
+                    await pg.click(".near details.naming summary")
+                    await pg.wait_for_timeout(300)
             f = OUT / f"{name}.png"
             await pg.screenshot(path=str(f), full_page=phone)
             print(f.relative_to(ROOT))

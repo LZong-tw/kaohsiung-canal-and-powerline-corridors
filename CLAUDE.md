@@ -62,3 +62,5 @@
   Round 4: a canal note contradicted the round-2 finding about the 1966–1989 straightening; after a new finding, sweep every note and document.
 - 第四輪：照抄臨港線的大年份標題（72 px），使用者說「超壓迫」。臨港線用大年份是因為它有年份滑桿、年份是主角；這裡年份只是底圖選項。照抄原則時要確認原因是否適用。
   Round 4: copying the harbour project's huge year label crowded the map; check whether a rule's reason applies before copying it.
+- 第五輪：「彩虹公園」「三雅新公園」「河南河北公園」只見於新聞、自行車站名或無出處的維基列表。俗稱、站名不能當都市計畫名稱寫，也不能憑名字所在路口就指定是綠帶的哪一段。
+  Round 5: some park names appear only in news, bike-station names or unsourced Wikipedia lists. Do not present them as plan names, and do not assign them to a stretch of the belt from the street corner alone.

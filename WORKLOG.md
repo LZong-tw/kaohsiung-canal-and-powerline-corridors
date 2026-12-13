@@ -76,3 +76,15 @@ Each round opens with the user's own words (verbatim only from round 3 on; round
   Told the user that the power line's removal year and zoning reason, the exact straightening and covering years are still undocumented (#1, #2, #4, #5), and the 1945 branches are unstable (#7).
 - 地圖左上角原本照臨港線放了 72 px 的大年份，在小視窗裡壓住地圖。改成一行小標題卡片（名稱＋年份），年份按鈕本身已標示目前年份。
   The 72 px year in the map corner crowded the map in small windows; it is now a compact one-line title card.
+
+## 第五輪 Round 5（2026-12-13）
+
+使用者原話 User's words：
+> 「加上各線性公園的命名歷史」
+
+- 查兩條綠帶的命名史，寫進研究文件與 `METHODS.md`「線性公園命名史」一節，每句標證據等級。
+  Researched the naming history of both belts and added a "Naming history of the linear parks" section to the research doc and `METHODS.md`, each sentence tagged by evidence level.
+- 有文件的只有一次：二號運河明渠段 2010 年 9 月網路票選、11 月 2 日揭名「幸福川」。加蓋段與直線綠帶都沒有找到正式名稱或命名年；附近的五福公園（公 40）、俗稱彩虹公園、三雅新公園各對應哪一段未核實，開 #12。
+  Only one naming is documented: the open reach of Canal No. 2 was named Xingfu River by an online vote in September 2010 and unveiled on 2 November. Neither the covered reach nor the straight belt has an official name or naming year; which stretches Wufu Park (Park 40), the so-called Rainbow Park and Sanya New Park cover is unverified (#12).
+- GeoJSON 兩條綠帶加 `naming`、`naming_en` 欄位；地圖彈出框最後加可展開的「命名史」，展開後重新排版並自動平移。截圖多一張 `點選附近查詢_直線綠帶命名史展開_2024.png`。
+  Added `naming` / `naming_en` to the two belts in the GeoJSON and an expandable "Naming history" at the end of their popups, which re-lays out and pans when opened. One more screenshot.

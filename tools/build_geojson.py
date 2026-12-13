@@ -84,9 +84,33 @@ EN = {
  "lm_wenhua": ("Kaohsiung Cultural Center (approximate)", "Estimated by eye", "Estimated by eye on the OSM base", "Orientation only"),
  "lm_sanxin": ("San-Shin Commercial & Home Economics Vocational School (approximate; former Lindeguan area)", "Estimated by eye", "Estimated by eye on the OSM base", "Orientation only"),
 }
+# 命名史（第五輪）：只放在兩條綠帶本身。中文在前、英文緊接在後；每句標證據等級。
+# Naming history (round 5), only on the two belts. Chinese first, English after; each sentence tagged by evidence level.
+NAMING = {
+ "canal_1989": (
+  "舊名：上游𩻸港、下游三塊厝港，另稱大港溪、𩻸港圳、大港圳、三塊厝溪（維基百科引日治都市計畫說明書，二手）。"
+  "「二號運河」是日治都市計畫的運河編號，高雄川（愛河）為一號；1961 年都市計畫案名「變更三塊厝第二號運河寬度」（文件直接記載）。"
+  "「幸福川」：工務局「二號運河再造計畫」（2008 年底動工）完工時，市府 2010 年 9 月辦網路票選，候選名含好運河、幸福川、二號運河、大港川、大港圳運河；2010-11-02 通水典禮由陳菊市長揭名，取「幸福川流不息」之意（新聞直接記載）。"
+  "票選命名的對象是河東路至民族路 2.9 km 明渠；市府後來的工程簡介把「幸福川」用在三多路至河東路全長 5.3 km（文件直接記載）。"
+  "民族路以東的加蓋段：都市計畫是「河道用地」，書面只稱「河北路及河南路所圍之綠帶」，中正路口一段稱「凱旋公園綠帶」，旁邊是公 23 南凱旋公園與北凱旋公園（文件直接記載）；沒有找到這條綠帶自己的正式公園名與命名年。維基百科苓雅區公園列表有「河南河北公園」，無出處、位置未核實。",
+  "Old names: upper reach Deng-kang (𩻸港), lower reach Sankuaicuo-kang, also Dagang Creek, Deng-kang/Dagang ditch, Sankuaicuo Creek (Wikipedia citing the Japanese-era city plan; secondhand). "
+  "'Canal No. 2' is the Japanese-era plan's canal number, the Takao River (Love River) being No. 1; a 1961 plan amendment is titled 'changing the width of Sankuaicuo Canal No. 2' (documented). "
+  "'Xingfu River' (River of Happiness): when the Public Works Bureau's Canal No. 2 regeneration project (started late 2008) was finished, the city ran an online vote in September 2010 (candidates included Haoyun Canal, Xingfu River, Canal No. 2, Dagang River, Dagang Ditch Canal); Mayor Chen Chu unveiled the name at the opening on 2 Nov 2010, read as 'happiness flowing without end' (documented in news). "
+  "The vote named the 2.9 km open reach from Hedong Rd to Minzu Rd; later city project briefs apply the name to the whole 5.3 km from Sanduo Rd to Hedong Rd (documented). "
+  "Covered reach east of Minzu Rd: zoned 'river land'; plans only call it 'the green belt enclosed by Hebei Rd and Henan Rd', and near Zhongzheng Rd 'the Kaixuan Park green belt', next to Park 23 (South Kaixuan Park) and North Kaixuan Park (documented). No official park name or naming year for the belt itself was found. Wikipedia's Lingya park list has a 'Henan-Hebei Park' with no source and unverified location."),
+ "powerline_1989": (
+  "這條直線綠帶沒有找到一個整體的正式名稱；「高壓線綠帶」是本研究的描述用語，不是官方名。"
+  "沿線附近有名字的公園：公 40「五福公園」1.4 公頃（2025 年都更計畫書，文件直接記載）；俗稱「彩虹公園」，房地產報導說它臨和平一路、河南路，近文化中心捷運站 4 號出口，並與五福公園並列（新聞直接記載，不是官方名）；「三雅新公園」只見於公共自行車站名「和平一路／河北一路西南側」（維基百科，二手）。"
+  "這三個名字各對應綠帶哪一段、都市計畫編號（附近另有未命名的綠 37、綠 38），都還沒有核實（推論待查）；也沒有找到任何命名年份。",
+  "No overall official name was found for this straight belt; 'power-line green belt' is this study's descriptive label, not an official name. "
+  "Named parks along or near it: Park 40 'Wufu Park', 1.4 ha (2025 urban-renewal plan; documented); the popular name 'Rainbow Park' (Caihong Park), which property news places on Heping 1st Rd and Henan Rd near exit 4 of Cultural Center MRT station and lists beside Wufu Park (documented in news; not an official name); 'Sanya New Park', known only from a public-bike station name 'Heping 1st Rd / Hebei 1st Rd, south-west corner' (Wikipedia; secondhand). "
+  "Which segment of the belt each name covers, and the plan numbers (unnamed Green 37 and Green 38 are also nearby), are not yet verified (inferred, to be checked); no naming year was found for any of them."),
+}
 for f in F:
     n, e, sm, nt = EN[f["properties"]["id"]]
     f["properties"].update({"name_en": n, "evidence_en": e, "source_map_en": sm, "note_en": nt})
+    if f["properties"]["id"] in NAMING:
+        f["properties"]["naming"], f["properties"]["naming_en"] = NAMING[f["properties"]["id"]]
 fc = {"type":"FeatureCollection","name":"kaohsiung-canal-and-powerline-corridors","features":F}
 out = ROOT/"data/corridors.geojson"
 out.write_text(json.dumps(fc, ensure_ascii=False, indent=1))

@@ -16,3 +16,4 @@ Open questions are tracked as GitHub issues; this file is only an index. Each is
 | [#9](https://github.com/LZong-tw/kaohsiung-canal-and-powerline-corridors/issues/9) | 現代底圖精度與地標點 / Modern base and landmarks | 部分解決 / partly |
 | [#10](https://github.com/LZong-tw/kaohsiung-canal-and-powerline-corridors/issues/10) | 送電線重描與南端疑似錯誤 / Power line retrace | 部分解決 / partly |
 | [#11](https://github.com/LZong-tw/kaohsiung-canal-and-powerline-corridors/issues/11) | 舊河線下游段的未解細節 / Lower reach details | 新開 / new |
+| [#12](https://github.com/LZong-tw/kaohsiung-canal-and-powerline-corridors/issues/12) | 兩條綠帶的正式名稱、編號與命名年 / Official names and naming years of the belts | 新開 / new |

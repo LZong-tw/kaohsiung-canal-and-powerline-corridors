@@ -48,6 +48,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .near section+section{margin-top:8px;padding-top:8px;border-top:1px solid #dfe3e6}
 .near small{display:block;color:#52616b;font-size:12.5px}
 .near .leaflet-popup-content p{margin:3px 0 0}
+.near details.naming{margin-top:5px}.near details.naming summary{cursor:pointer;color:#0b5a8a;font-weight:600}
 /* 小數縮放層級時圖磚之間會露出一像素的縫：讓每張圖磚多蓋一像素，並取消 Leaflet 預設的 plus-lighter 疊色（否則重疊處會變亮）
    At fractional zooms tiles leave 1 px gaps: overlap each tile by 1 px and drop Leaflet's plus-lighter blending */
 .leaflet-container img.leaflet-tile{mix-blend-mode:normal;width:257px!important;height:257px!important}
@@ -174,8 +175,11 @@ map.on('click',e=>{
   nearPopup.setLatLng(e.latlng).setContent(hits.map(({p})=>`<section><b>${esc(p.name)}</b><small>${esc(p.name_en)}</small>`+
     `<p>${esc(p.period)}｜${esc(p.evidence)} ${esc(p.evidence_en)}｜± ${esc(p.accuracy_m)} m</p>`+
     `<p>${esc(p.source_map)}<small>${esc(p.source_map_en)}</small></p>`+
-    (p.note?`<p>${esc(p.note)}<small>${esc(p.note_en)}</small></p>`:'')+`</section>`).join('')).openOn(map);
+    (p.note?`<p>${esc(p.note)}<small>${esc(p.note_en)}</small></p>`:'')+
+    (p.naming?`<details class="naming"><summary>命名史 Naming history</summary><p>${esc(p.naming)}<small>${esc(p.naming_en)}</small></p></details>`:'')+`</section>`).join('')).openOn(map);
 });
+// 展開命名史後內容變長，重新排版並自動平移，避免彈出框頂端跑出畫面 / re-layout and auto-pan after the naming history opens
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.naming')){nearPopup._updateLayout();nearPopup._updatePosition();nearPopup._adjustPan()}},true);
 L.control.scale({imperial:false}).addTo(map);
 showYear(1945);
 window.__corridorCheck={features,groupLayers,GROUPS,pickAt,showYear,tilesByYear};
